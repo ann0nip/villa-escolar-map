@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villa Escolar: dónde se junta el agua y cómo corre</title>
+<meta name="description" content="Plan preventivo vecinal para Villa Escolar (Formosa), verano 2026–2027: dónde se junta el agua de lluvia, mapa y emulador interactivo, propuestas de obras y fuentes verificadas.">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#13201f;--mute:#4b5b5a;--line:#dfe5e3;--deep:#0e2f36;--deep2:#163f47;--on:#eaf3f1;--acc:#c2410c;--accs:#fff1e8;--ok:#15803d;--oks:#ebf7ee;--card:#f6f8f7;--blue:#1d4f9c;--blues:#eaf1fb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Archivo,"Source Sans 3",system-ui,sans-serif;line-height:1.1;margin:0 0 .4em}
+h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px;line-height:1.2}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:1000;background:#0b252b;color:#dbe9e6;border-bottom:1px solid #1f454c}
+.nav .wrap{display:flex;align-items:center;gap:18px;min-height:52px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.nav b{color:#fff;font-family:Archivo,system-ui,sans-serif;white-space:nowrap}
+.nav ul{display:flex;gap:4px 14px;list-style:none;margin:0;padding:0;flex-wrap:wrap;font-size:15px}
+.nav a{text-decoration:none;color:#cfe2de}.nav a:hover{color:#fff;text-decoration:underline}
+
+/* hero */
+.hero{background:var(--deep);color:var(--on);padding:34px 0 26px}
+.eyebrow{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#a7f3d0;font-weight:700;margin-bottom:10px}
+.hero h1{font-size:clamp(30px,4.6vw,50px);max-width:24ch}
+.hero .lede{display:flex;align-items:flex-start;gap:14px;font-size:clamp(21px,2.3vw,26px);line-height:1.4;max-width:64ch;color:#e6f4f1;background:rgba(255,255,255,.07);border-left:4px solid #38bdf8;border-radius:10px;padding:14px 18px;margin:.85em 0 .4em}.hero .lede b{color:#fff}.hero .lede-ico{flex:0 0 auto;width:28px;height:28px;margin-top:3px;color:#38bdf8}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.acts section{border-radius:10px;padding:14px 16px}
+.acts .yes{background:#123f2c}.acts .no{background:#4a1f10}
+.acts h3{color:#fff;margin-bottom:.3em}
+.acts ol{margin:0;padding-left:1.25em}.acts li{margin:.35em 0;color:#e7efe9}
+.acts li b{color:#fff}
+
+/* map */
+.mapband{background:var(--deep);color:var(--on);padding:34px 0 22px}
+.mapband h2{color:#fff}
+.mapband .lead{color:#cfe2de;margin-bottom:16px}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}
+@media(max-width:760px){html{scroll-padding-top:150px}}
+@media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+#map{height:min(72vh,640px);min-height:420px;border-radius:10px;background:#0b2227}
+.ctl{background:var(--deep2);border-radius:10px;padding:12px 14px;font-size:15px}
+.ctl h4{margin:12px 0 6px;font:600 13px/1.2 "Source Sans 3",sans-serif;color:#9fbfb9;text-transform:uppercase;letter-spacing:.04em}
+.ctl h4:first-child{margin-top:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:#0e2f36;color:#dbe9e6;border:1px solid #2d5a62;border-radius:8px;padding:8px 10px;min-height:40px;font-size:15px}
+.seg button[aria-pressed=true]{background:#e6f5c8;color:#0e2f36;border-color:#e6f5c8;font-weight:700}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+.chk{display:flex;align-items:center;gap:8px;margin:6px 0}.chk input{width:20px;height:20px}
+.leg{display:flex;flex-direction:column;gap:3px;font-size:14px}
+.leg span{display:flex;align-items:center;gap:8px}.leg i{width:22px;height:12px;border-radius:2px;display:inline-block;flex:none}
+.timebar{display:flex;align-items:center;gap:8px;margin-top:6px}
+.timebar input{flex:1}.timebar output{min-width:5.5em;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:#b7cfca;margin-top:10px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:14px}
+.stat div{border-top:1px solid #2d5a62;padding-top:8px}
+.stat b{display:block;font:800 30px/1.1 Archivo,sans-serif;color:#fff}
+.stat small{color:#b7cfca;font-size:14px}
+.leaflet-container{font:14px/1.4 "Source Sans 3",sans-serif}
+.leaflet-popup-content{margin:10px 12px;font-size:14px;color:#13201f}
+.lbl{background:none;border:0;color:#fff;font:700 12px "Source Sans 3",sans-serif;text-shadow:0 0 3px #000,0 0 6px #000;white-space:nowrap}
+.lbl.lag{color:#d8f3ff}
+.lbl.il span{display:inline-block;color:#fff;font-size:12px;background:rgba(46,16,101,.85);border:1px solid rgba(255,255,255,.75);border-radius:5px;padding:0 5px;text-shadow:none;line-height:18px}
+.lbl.il,.lbl.lag{margin:0!important}
+@media(max-width:760px){.inst span{width:18px;height:18px;font-size:11px;border-width:1.5px;transform:translate(2px,2px)}}
+.vista-ctl{display:flex;margin-top:6px!important}
+.vista-ctl button{all:unset;cursor:pointer;background:#fff;color:#13201f;font:600 13px/30px "Source Sans 3",system-ui,sans-serif;padding:0 9px;border-bottom:1px solid #ccc}
+.vista-ctl button+button{border-left:1px solid #ccc}
+.vista-ctl button:hover{background:#f4f4f4}
+.inst{background:none;border:0}
+.inst span{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#6d28d9;color:#fff;border:2px solid #fff;font:800 13px/1 Archivo,system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.maplegend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px;color:#dbe9e6}
+.maplegend span{display:inline-flex;align-items:center;gap:7px}
+.maplegend i.dot{width:24px;height:24px;border-radius:50%;background:#6d28d9;color:#fff;border:2px solid #fff;display:inline-flex;align-items:center;justify-content:center;font:800 12px Archivo,sans-serif;font-style:normal}
+.maplegend i.lag{width:20px;height:20px;border-radius:50%;border:2px solid #38bdf8;background:rgba(125,211,252,.55);display:inline-block}
+.maplegend i.town{width:24px;height:0;border-top:2px dashed #fff;display:inline-block}
+
+/* bands */
+.band{padding:46px 0}
+.band+.band{border-top:1px solid var(--line)}
+.lead{font-size:19px;max-width:72ch;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.chart{width:100%;height:300px;display:block}
+.chart text{font:13px "Source Sans 3",sans-serif;fill:var(--mute)}
+.pill{display:inline-flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.pill button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:40px}
+.pill button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.small{font-size:15px;color:var(--mute)}
+.tag{display:inline-block;width:26px;height:26px;border-radius:50%;background:#6d28d9;color:#fff;text-align:center;font:800 13px/26px Archivo,sans-serif;margin-right:6px}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:18px 0 6px}
+.facts div{background:var(--card);border-radius:10px;padding:14px 16px;border-top:4px solid var(--deep2)}
+.facts small{display:block;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.facts b{display:block;font:800 30px/1.15 Archivo,sans-serif;margin:4px 0}
+.facts p{margin:0;font-size:15px}
+.callout{background:var(--blues);border-left:5px solid var(--blue);border-radius:8px;padding:14px 18px;margin:18px 0}
+.callout p{margin:0}
+
+.risk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:14px}
+.risk article{background:var(--card);border-radius:10px;padding:16px 18px}
+.lvl{display:inline-block;font:700 13px "Source Sans 3",sans-serif;border-radius:6px;padding:2px 8px;margin-bottom:8px}
+.l3{background:var(--acc);color:#fff}.l2{background:#f59e0b;color:#1b1203}.l1{background:#cbd5d3;color:#13201f}
+
+/* obras */
+.ejes{display:grid;gap:18px;margin-top:18px}
+.eje{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.eje header{display:flex;gap:14px;align-items:center;background:var(--card);padding:14px 18px;border-bottom:1px solid var(--line)}
+.eje header .num{flex:none;width:40px;height:40px;border-radius:10px;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:center;font:800 20px Archivo,sans-serif}
+.eje header h3{margin:0}
+.eje header small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.eje .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+@media(max-width:820px){.eje .cols{grid-template-columns:minmax(0,1fr)}}
+.eje .cols div{padding:14px 18px}
+.eje .cols div+div{border-left:1px solid var(--line)}
+@media(max-width:820px){.eje .cols div+div{border-left:0;border-top:1px solid var(--line)}}
+.eje .k{display:block;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.eje .k.donde{color:var(--blue)}.eje .k.dir{color:var(--acc)}.eje .k.como{color:var(--ok)}
+.eje p,.eje ul{margin:0}.eje ul{padding-left:1.1em}.eje li{margin:.25em 0}
+.red{border:2px solid #dc2626;border-radius:12px;margin-top:22px;overflow:hidden}
+.red h3{margin:0;background:#fef2f2;color:#991b1b;padding:12px 18px;border-bottom:1px solid #fecaca}
+.red ul{margin:0;padding:12px 18px 12px 40px}.red li{margin:.35em 0}
+
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.how article{border-left:4px solid var(--acc);padding:4px 0 4px 14px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.steps li{counter-increment:s;background:var(--card);border-radius:10px;padding:14px 16px 14px 56px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.tl{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.tl li{display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px;padding:12px 14px;background:var(--card);border-radius:10px}
+.tl b.when{color:var(--deep2)}
+@media(max-width:640px){.tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+.lim{columns:2 360px;column-gap:32px}.lim p{break-inside:avoid;margin:0 0 12px}
+.share{background:var(--deep);color:var(--on)}
+.share .box{background:#0b2227;border-radius:10px;padding:18px 20px;white-space:pre-wrap;font-size:17px;line-height:1.55;max-width:72ch}
+.share button{background:#e6f5c8;color:#0e2f36;border:0;border-radius:8px;padding:10px 16px;font-weight:700;min-height:44px;margin-top:12px}
+.src .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:16px}
+.src article{background:var(--card);border-radius:10px;padding:14px 16px}
+.src article h3{font-size:18px}
+.src article p{margin:.3em 0;font-size:16px}
+.src a{color:var(--blue)}
+footer{padding:22px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+
+/* claves */
+.claves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.claves{grid-template-columns:minmax(0,1fr)}}
+.claves article{background:var(--card);border-radius:12px;padding:18px 18px 14px;border-top:6px solid var(--blue)}
+.claves article:nth-child(2){border-top-color:var(--ok)}
+.claves article.rio{border-top-color:var(--acc);background:#fff7f2}
+.claves .num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--deep);color:#fff;align-items:center;justify-content:center;font:800 18px Archivo,sans-serif;margin-bottom:8px}
+.claves h2{font-size:23px}
+.claves ul{margin:0;padding-left:1.15em}.claves li{margin:.35em 0}
+.inst4{margin:10px 0 0;font-size:16px;line-height:1.9}
+.nw{white-space:nowrap}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.presets button{background:#0e2f36;color:#eaf3f1;border:2px solid #3b6b73;border-radius:999px;padding:9px 16px;font-weight:700;min-height:42px}
+.presets button[aria-pressed=true]{background:#fde68a;color:#0e2f36;border-color:#fde68a}
+.lbl.rt9n span,.lbl.rt9v span{display:inline-block;padding:1px 6px;border-radius:5px;font-size:12px;text-shadow:none}
+.lbl.rt9n span{background:#111;color:#fff;border:1px solid #fff}
+.lbl.rt9v span{background:#fef3c7;color:#78350f;border:1px dashed #a16207}
+.maplegend i.r9n{width:26px;height:6px;background:#111;border:1px solid #fff;display:inline-block}
+.maplegend i.r9v{width:26px;height:0;border-top:4px dashed #d97706;display:inline-block}
+table.obras td{vertical-align:top}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Secciones"><div class="wrap">
+ <b>Villa Escolar · Plan preventivo</b>
+ <ul>
+  <li><a href="#claves">3 claves</a></li>
+  <li><a href="#mapa">Mapa y emulador</a></li>
+  <li><a href="#obras">Qué hacer</a></li>
+  <li><a href="#vecinos">Fotos vecinales</a></li>
+  <li><a href="#fuentes">Fuentes</a></li>
+ </ul>
+</div></nav>
+
+<header class="hero" id="inicio">
+ <div class="wrap">
+  <div class="eyebrow">Villa Escolar, Depto. Laishí, Formosa · Plan preventivo · Verano 2026–2027</div>
+  <h1>Lo más preocupante es la acumulación de agua en la zona urbana, y no tanto la crecida del Bermejo</h1>
+  <p class="lede"><svg class="lede-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 19v1"/><path d="M8 14v1"/><path d="M16 19v1"/><path d="M16 14v1"/><path d="M12 21v1"/><path d="M12 16v1"/></svg><span>Plan para las próximas semanas y meses. El problema principal es <b>la lluvia que queda atrapada en el pueblo, sin desagües</b>.</span></p>
+ </div>
+</header>
+
+<section class="band" id="claves">
+ <div class="wrap">
+  <div class="claves">
+   <article>
+    <span class="num">1</span>
+    <h2>Zonas más inundables</h2>
+    <ul>
+     <li><b>Sur y sudoeste del pueblo</b>, hacia la laguna: calles sin nombre al sur de Av. Sarmiento (la simulación da hasta 58–65 cm) y el tramo sur de Av. Corrientes.</li>
+     <li><b>Franja entre la Ruta 9 nueva y el río, camino a Mansilla</b>: con 180 mm, más del 40 % pasa los 30 cm.</li>
+    </ul>
+    <p class="inst4"><b>Las 4 instituciones, en su lugar real de Google Maps, quedan en zona seca</b> con 180 mm:<br><span class="nw"><span class="tag">E</span> EPES N° 20</span> · <span class="nw"><span class="tag">H</span> Hospital</span> · <span class="nw"><span class="tag">M</span> Municipalidad</span> · <span class="nw"><span class="tag">C</span> Comisaría</span></p>
+   </article>
+   <article>
+    <span class="num">2</span>
+    <h2>Cómo corre el agua</h2>
+    <ul>
+     <li>El pueblo está sobre una <b>loma natural junto al Bermejo</b>. El terreno baja <b>desde el río</b> hacia la ruta.</li>
+     <li>Una parte va hacia la <b>Ruta 9 nueva (asfaltada)</b>, que bordea el pueblo por el noreste y sale por sus pasos.</li>
+     <li>Otra parte va hacia el <b>sur, a la laguna</b>.</li>
+     <li>La <b>Ruta 9 vieja</b> es la <b>Av. Sarmiento</b> (“ex Ruta 9”), que cruza el pueblo por el medio. No es la ruta asfaltada del borde.</li>
+    </ul>
+   </article>
+   <article class="rio">
+    <span class="num">3</span>
+    <h2>El Bermejo no es el problema principal</h2>
+    <ul>
+     <li>El pueblo está más alto que el río, sobre su loma de orilla.</li>
+     <li>Según el terreno del satélite, el río tendría que subir unos <b>4 m</b> sobre su nivel de entonces para tocar las calles más bajas.</li>
+     <li>En el emulador, con el río <b>2,5 m más alto</b>, la parte del pueblo con más de 10 cm <b>no cambia: 19 %</b>.</li>
+     <li>Lo que inunda es la lluvia sin salida. Al río se lo vigila aparte.</li>
+    </ul>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="mapband" id="mapa">
+ <div class="wrap">
+  <h2>Mapa y emulador</h2>
+  <p class="lead">Probá los 3 puntos: cambiá la lluvia, tapá los pasos bajo la ruta o subí el río 2,5 m. En “Hasta dónde llega el río” se ve cuánto tendría que subir. Tocá una institución o un paso para ver el detalle.</p>
+  <div class="presets" id="presets" role="group" aria-label="Escenarios rápidos">
+   <button data-p="zonas" aria-pressed="true">1 · Zonas inundables</button>
+   <button data-p="flujo">2 · Cómo corre el agua</button>
+   <button data-p="rio">3 · ¿Y si sube el Bermejo?</button>
+  </div>
+  <div class="mapgrid">
+   <div id="map" role="application" aria-label="Mapa de simulación de anegamiento"></div>
+   <div class="ctl">
+    <h4>Qué ver</h4>
+    <div class="seg" id="c-layer">
+     <button data-v="hmax" aria-pressed="true">Agua máxima</button>
+     <button data-v="tfirst">Qué se moja primero</button>
+     <button data-v="anim">Hora a hora</button>
+     <button data-v="rio">Hasta dónde llega el río</button>
+     <button data-v="none">Solo terreno</button>
+    </div>
+    <h4>Lluvia total en 24 h</h4>
+    <div class="seg" id="c-rain"><button data-v="100">100 mm</button><button data-v="180" aria-pressed="true">180 mm</button></div>
+    <h4>Pasos de agua bajo la Ruta 9 nueva</h4>
+    <div class="seg" id="c-culv"><button data-v="on" aria-pressed="true">Limpios</button><button data-v="off">Tapados</button></div>
+    <h4>Río Bermejo</h4>
+    <div class="seg" id="c-riv"><button data-v="norm" aria-pressed="true">Como en el satélite</button><button data-v="high">+2,5 m</button></div>
+    <h4>Terreno usado</h4>
+    <div class="seg" id="c-ter"><button data-v="dtm" aria-pressed="true">Corregido</button><button data-v="dsm">Satélite crudo</button></div>
+    <div id="timewrap" hidden>
+     <h4>Hora desde que empieza a llover</h4>
+     <div class="timebar"><button id="play" class="seg" style="all:unset;cursor:pointer;border:1px solid #2d5a62;border-radius:8px;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center" aria-label="Reproducir">▶</button><input type="range" id="tslider" min="1" max="16" value="8" aria-label="Hora"><output id="tout">24 h</output></div>
+    </div>
+    <h4>Referencias</h4>
+    <div class="leg" id="legend"></div>
+    <label class="chk"><input type="checkbox" id="k-arrows" checked> Flechas: hacia dónde corre el agua</label>
+    <label class="chk"><input type="checkbox" id="k-road" checked> Ruta pintada según de qué lado está más alta el agua</label>
+    <label class="chk"><input type="checkbox" id="k-culv" checked> Pasos de agua probables (tocá uno)</label>
+    <p class="note" id="scn-note"></p>
+   </div>
+  </div>
+  <div class="maplegend" aria-label="Referencias del mapa">
+   <span><i class="dot">E</i> EPES N° 20</span>
+   <span><i class="dot">H</i> Hospital</span>
+   <span><i class="dot">M</i> Municipalidad</span>
+   <span><i class="dot">C</i> Comisaría</span>
+   <span><i class="lag"></i> Laguna al sur</span>
+   <span><i class="r9n"></i> Ruta 9 nueva (asfaltada)</span>
+   <span><i class="r9v"></i> Ruta 9 vieja (Av. Sarmiento)</span>
+   <span><i class="town"></i> Borde del pueblo</span>
+  </div>
+  <div class="stat" id="stats"></div>
+  <p class="note">Simulación propia sobre terreno satelital de 30 m (Copernicus GLO-30) y calles de OpenStreetMap, con nombres e instituciones corregidos según Google Maps. No ve cunetas ni caños: antes de una obra, medir en el terreno.</p>
+ </div>
+</section>
+
+<section class="band" id="instituciones">
+ <div class="wrap">
+  <h2>Las 4 instituciones</h2>
+  <div class="scroll"><table>
+   <thead><tr><th>Institución</th><th>Ubicación (Google Maps)</th><th>Coordenadas</th><th>Simulación con 180 mm</th></tr></thead>
+   <tbody>
+    <tr><td><span class="tag">E</span><b>EPES N° 20 "Dr. Nicolás Avellaneda"</b></td><td>Av. Domingo F. Sarmiento (Ruta 9 vieja)</td><td class="n">-26,62411 · -58,67245</td><td>Seca.</td></tr>
+    <tr><td><span class="tag">H</span><b>Hospital de Villa Escolar</b></td><td>Villa Escolar</td><td class="n">-26,62250 · -58,67043</td><td>Seca (5–30 cm en algunas calles cercanas).</td></tr>
+    <tr><td><span class="tag">M</span><b>Municipalidad de Villa Escolar</b></td><td>Av. Ricardo Arruabarrena</td><td class="n">-26,62410 · -58,66972</td><td>Seca (5–30 cm en algunas calles cercanas).</td></tr>
+    <tr><td><span class="tag">C</span><b>Comisaría de Villa Escolar</b></td><td>Av. Sarmiento (Ruta 9 vieja)</td><td class="n">-26,62160 · -58,67071</td><td>Seca (5–30 cm en algunas calles cercanas).</td></tr>
+    <tr><td>Laguna al sur <span class="small">(referencia natural)</span></td><td>Sur del pueblo</td><td class="n">-26,6311 · -58,6769</td><td>30–60 cm: es el bajo hacia donde va el agua del sur.</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band" id="obras">
+ <div class="wrap">
+  <h2>Qué hacer: dónde, en qué dirección y cómo</h2>
+  <div class="scroll"><table class="obras">
+   <thead><tr><th>Eje</th><th>Dónde</th><th>En qué dirección</th><th>Cómo</th></tr></thead>
+   <tbody>
+    <tr><td><b>1 · Cunetas y salidas</b></td><td>Sur y sudoeste del pueblo, hacia la laguna, y los desagües que van a los pasos bajo la Ruta 9 nueva.</td><td>Desde la salida (el punto más bajo) hacia adentro del pueblo.</td><td>Limpiar y perfilar con máquina o pala, con pendiente continua hacia la salida.</td></tr>
+    <tr><td><b>2 · Pasos bajo la Ruta 9 nueva</b></td><td>Cada paso existente bajo la ruta asfaltada.</td><td>Dejar salir el agua del pueblo hacia afuera; frenarla si afuera está más alta.</td><td>Una estaca pintada de cada lado. Abrir solo si el lado del pueblo está más alto. Revisar cada 3 o 4 horas mientras llueve.</td></tr>
+    <tr><td><b>3 · Motobombas</b></td><td>Solo puntos chicos: manzanas bajas del sur y sudoeste.</td><td>Hacia cunetas destapadas que salgan a la laguna o a los pasos.</td><td>Bombas móviles. No alcanzan para vaciar el pueblo.</td></tr>
+    <tr><td><b>4 · Río y pruebas vecinales</b></td><td>Barranca del Bermejo, estación COREBE de General Mansilla y esquinas del pueblo.</td><td>Seguir el río semana a semana y registrar cada lluvia.</td><td>Regla pintada en la barranca, leída mañana y tarde. Pedir a COREBE el dato de Mansilla (<a href="mailto:sih@corebe.org.ar">sih@corebe.org.ar</a>). Fotos vecinales con esquina y hora.</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band" id="vecinos">
+ <div class="wrap">
+  <h2>Fotos vecinales en cada lluvia</h2>
+  <ol class="steps">
+   <li><b>Foto</b> de la esquina o calle donde se junta el agua, mientras pasa.</li>
+   <li><b>Esquina y hora</b>, por ejemplo “Sarmiento y Malvinas, 17:30”.</li>
+   <li><b>Hasta dónde llegó</b>: contra un cordón, un escalón o un ladrillo. Si se ve, hacia dónde corre.</li>
+   <li><b>Guardarla</b> para armar el mapa real y llevarlo a la Municipalidad.</li>
+  </ol>
+ </div>
+</section>
+
+<section class="band share" id="publicar">
+ <div class="wrap">
+  <h2>Texto para compartir con los vecinos</h2>
+  <div class="box" id="ptext">🌧️ Vecinos de Villa Escolar: plan preventivo para las próximas semanas y meses
+
+Cuando llueve fuerte, lo que nos complica es el agua de lluvia que no tiene por dónde salir, no el Bermejo. El pueblo está sobre una loma junto al río, y el agua baja hacia la Ruta 9 nueva (la asfaltada) y hacia el sur, camino a la laguna. Lo que más se inunda es el sur y el sudoeste del pueblo.
+
+QUÉ PREPARAMOS ANTES DE LA PRÓXIMA LLUVIA GRANDE
+1. Limpiar y perfilar cunetas y salidas, empezando por la salida y después hacia adentro del pueblo.
+2. En cada paso bajo la Ruta 9 nueva: una estaca pintada de cada lado. Se abre solo si el agua está más alta de nuestro lado. Volver a mirar cada 3 o 4 horas.
+3. Motobombas solo para puntos chicos del sur y sudoeste.
+4. Regla pintada en la barranca, leída mañana y tarde.
+
+📸 AYUDANOS A JUNTAR PRUEBAS
+En cada lluvia, mandá foto, hora y esquina de donde se junta el agua.
+
+Propuesta vecinal preventiva · Villa Escolar, Formosa · Verano 2026–2027</div>
+  <button id="copy">Copiar texto</button> <span id="copied" aria-live="polite"></span>
+ </div>
+</section>
+
+<section class="band src" id="fuentes">
+ <div class="wrap">
+  <h2>Fuentes verificadas</h2>
+  <div class="grid">
+   <article><h3>Google Maps y OpenStreetMap</h3><p>De Google Maps: nombres de calles, las 4 instituciones en su posición real y la Ruta 9 nueva asfaltada. De <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>: trazado de calles, río y laguna. La EPES N° 20 figura en “Av. Sarmiento, ex Ruta N° 9” en el <a href="https://es.wheretheywent.org/argentina/formosa/epes-n-20-dr-nicolas-avellaneda/">padrón oficial de establecimientos educativos (2025)</a>: esa es la Ruta 9 vieja.</p></article>
+   <article><h3>Copernicus DEM 30 m + simulación propia</h3><p><a href="https://registry.opendata.aws/copernicus-dem/">Copernicus GLO-30</a>, corregido con <a href="https://esa-worldcover.org/">ESA WorldCover</a>. Simulación 2D con escenarios de 100 y 180 mm, pasos limpios o tapados y río +2,5 m. La grilla de 30 m no ve cunetas.</p></article>
+   <article><h3>Servicio Meteorológico Nacional (SMN)</h3><p><a href="https://repositorio.smn.gob.ar/bitstream/handle/20.500.12160/3355/0066CL2026.pdf?isAllowed=y&seq=1">Pronóstico trimestral diciembre 2026 – febrero 2027</a>: lluvias superiores a la normal en Formosa. Alerta roja del 18–19/12/2026 para el Depto. Laishí, 100–180 mm, según <a href="https://www.cadena3.com/noticia/sociedad/alerta-roja-por-tormentas-en-chaco-corrientes-y-formosa-esperan-lluvias-de-hasta-180-milimetros_623045">Cadena 3 (18/12/2026)</a>; de ahí salen los 100 y 180 mm del emulador.</p></article>
+   <article><h3>COREBE</h3><p><a href="https://corebe.org.ar/wp-content/uploads/2022/05/parte-hidrologico.pdf">Parte hidrológico del 17/12/2026</a>: estación General Mansilla, sobre el Bermejo, 4,36 m el 16/12 y “s/c” (sin comunicación) el 17/12; máximo registrado 7,55 m. Contacto: <a href="mailto:sih@corebe.org.ar">sih@corebe.org.ar</a>.</p></article>
+   <article><h3>Instituto Nacional del Agua (INA)</h3><p><a href="https://alerta.ina.gob.ar/ina/06-INFORMES/diario/pdf/reporte_diario_2026-12-18.pdf">Reporte diario del 18/12/2026</a>: Puerto Formosa, sobre el río Paraguay, 8,20 m en ascenso (alerta 7,80 m, evacuación 8,30 m).</p></article>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap">Propuesta vecinal preventiva con datos públicos. No reemplaza a la Municipalidad, Defensa Civil, Vialidad Provincial ni a Recursos Hídricos de Formosa. Simulación propia: modelo 2D, grilla de 30 m. Datos al 19/12/2026.</div></footer>
+
+<script src="vendor/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="layers-bundle/b01.js"></script>
+<script src="layers-bundle/b02.js"></script>
+<script src="layers-bundle/b03.js"></script>
+<script src="layers-bundle/b04.js"></script>
+<script src="layers-bundle/b05.js"></script>
+<script src="layers-bundle/b06.js"></script>
+<script src="layers-bundle/b07.js"></script>
+<script src="layers-bundle/b08.js"></script>
+<script src="layers-bundle/b09.js"></script>
+<script src="layers-bundle/b10.js"></script>
+<script src="layers-bundle/b11.js"></script>
+<script src="layers-bundle/b12.js"></script>
+<script src="layers-bundle/b13.js"></script>
+<script src="layers-bundle/b14.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
