@@ -1,7 +1,7 @@
 {
 const $ = id => document.getElementById(id);
 const layerUrl = p => (window.VE_LAYERS && window.VE_LAYERS[p]) || p;
-const S = { layer: 'hmax', rain: '180', culv: 'on', riv: 'norm', ter: 'dtm', t: 8 };
+const S = { mode: 'zonas', layer: 'hmax', rain: '180', culv: 'on', riv: 'norm', ter: 'dtm', t: 6 };
 let D = null, map = null, base = null, over = null, arrowsL = null, roadL = null, culvL = null, playing = null;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = (x, d = 0) => Number(x).toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -41,13 +41,29 @@ function run() {
   if (S.ter === 'dsm') return `dsm_${S.rain}_on_norm`;
   return `dtm_${S.rain}_${S.culv}_${S.riv}`;
 }
+// Vista de cada capa (para saber qué escenario resaltar cuando se elige una capa a mano)
+const LAYER_MODE = { hmax: 'zonas', tfirst: 'zonas', anim: 'flujo', rio: 'rio' };
+const setPressed = (id, val) => { for (const b of $(id).querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.v === val)); };
 function sync() {
-  for (const [id, k] of [['c-layer', 'layer'], ['c-rain', 'rain'], ['c-culv', 'culv'], ['c-riv', 'riv'], ['c-ter', 'ter']])
-    for (const b of $(id).querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.v === S[k]));
   const dsm = S.ter === 'dsm';
+  if (dsm) { S.culv = 'on'; S.riv = 'norm'; }
+  for (const [id, k] of [['c-layer', 'layer'], ['c-rain', 'rain'], ['c-culv', 'culv'], ['c-riv', 'riv'], ['c-ter', 'ter']]) setPressed(id, S[k]);
+  setPressed('c-view', S.layer);
+  setPressed('c-rview', S.layer === 'rio' ? 'rio' : S.riv === 'high' ? 'high' : '');
   for (const b of $('c-culv').querySelectorAll('button')) b.disabled = dsm && b.dataset.v !== 'on';
   for (const b of $('c-riv').querySelectorAll('button')) b.disabled = dsm && b.dataset.v !== 'norm';
-  if (dsm) { S.culv = 'on'; S.riv = 'norm'; }
+  for (const b of $('c-rview').querySelectorAll('button')) b.disabled = dsm && b.dataset.v === 'high';
+  for (const b of $('presets').children) b.setAttribute('aria-pressed', String(b.dataset.p === S.mode));
+  for (const g of document.querySelectorAll('.ctl .grp')) g.hidden = !g.dataset.modes.split(' ').includes(S.mode);
+}
+function explain() {
+  const lay = S.layer, mm = `${S.rain} mm`;
+  if (lay === 'none') return ['Solo el terreno', 'Verde = zonas bajas, marrón = zonas altas. Sirve para ver por qué el agua se junta donde se junta.'];
+  if (lay === 'anim') return ['Cómo corre el agua, hora por hora', `Llueven ${mm} durante las primeras 24 h y después para. Mirá cómo el agua se va juntando en los bajos y cuál queda estancada al final. Las flechas marcan hacia dónde corre.`];
+  if (lay === 'tfirst') return ['Qué se moja primero', `Con ${mm}, cada color indica a qué hora ese lugar pasa los 10 cm de agua: rojo en las primeras horas, amarillo claro recién al final.`];
+  if (lay === 'rio') return ['¿Hasta dónde llegaría el Bermejo?', 'Cada color dice cuántos metros tendría que subir el río para que el agua llegue a ese lugar. Las calles más bajas del pueblo recién se alcanzan con unos 4 m más.'];
+  if (S.mode === 'rio' && S.riv === 'high') return ['Lluvia con el río 2,5 m más alto', `Misma lluvia de ${mm}, pero con el Bermejo 2,5 m más alto todo el tiempo. Dentro del pueblo casi no cambia: el problema sigue siendo la lluvia que no tiene salida.`];
+  return ['Dónde se junta el agua', `Altura máxima que alcanza el agua con ${mm} de lluvia: cuanto más oscuro el azul, más agua. Probá cambiar la lluvia o tapar los pasos de agua bajo la ruta.`];
 }
 function draw() {
   sync();
@@ -59,14 +75,16 @@ function draw() {
   else if (lay === 'rio') url = S.culv === 'off' ? 'layers/rio_ruta_cerrada.png' : 'layers/rio_ruta_abierta.png';
   if (url) { over.setUrl(layerUrl(url)); over.setOpacity(1); } else over.setOpacity(0);
   $('timewrap').hidden = lay !== 'anim';
-  $('tout').textContent = `${S.t * 3} h` + (S.t * 3 <= 24 ? ' (lloviendo)' : ' (ya paró)');
+  $('tslider').value = S.t;
+  $('tout').textContent = `${S.t * 3} h` + (S.t * 3 <= 24 ? ' · lloviendo' : ' · ya paró');
+  const [et, ex] = explain(); $('ex-title').textContent = et; $('ex-text').textContent = ex;
   $('legend').innerHTML = `<b style="font-size:13px;color:#9fbfb9">${LEGT[lay]}</b>` + LEG[lay].map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('');
   drawArrows(); drawRoad(); drawCulv(); stats();
   const n = [];
   if (S.ter === 'dsm') n.push('Satélite crudo: techos y árboles cuentan como "terreno". Comparalo con el corregido para ver cuánto cambia.');
-  if (lay === 'rio') n.push(S.culv === 'off' ? 'Ruta funcionando como dique (pasos tapados).' : 'Pasos abiertos: el río puede dar la vuelta por los campos.');
-  if (S.riv === 'high' && lay !== 'rio') n.push('Río 2,5 m arriba del nivel del satélite durante todo el evento: escenario ilustrativo.');
-  if (S.culv === 'off' && lay !== 'rio') n.push('Pasos tapados: la Ruta 9 trabaja como dique.');
+  if (lay === 'rio') n.push(S.culv === 'off' ? 'Pasos tapados: la ruta funciona como un dique y frena al río.' : 'Pasos limpios: el río puede dar la vuelta por los campos y pasar bajo la ruta.');
+  if (S.riv === 'high' && lay !== 'rio') n.push('Río 2,5 m más alto que en la imagen satelital durante todo el evento: escenario ilustrativo.');
+  if (S.culv === 'off' && lay !== 'rio') n.push('Pasos tapados: la Ruta 9 funciona como un dique.');
   $('scn-note').textContent = n.join(' ');
 }
 function drawArrows() {
@@ -92,7 +110,7 @@ function drawRoad() {
     const [s, ne, sw, la, lo] = a[i], nx = a[i + 1];
     let c = '#cbd5d3', t = 'sin agua a los dos lados';
     if (ne != null && sw != null) { const d = ne - sw; if (d > 0.05) { c = '#f97316'; t = `afuera más alto por ${fmt(d * 100)} cm`; } else if (d < -0.05) { c = '#22c55e'; t = `lado pueblo/río más alto por ${fmt(-d * 100)} cm`; } else { c = '#fde047'; t = 'casi parejo'; } }
-    window.L.polyline([[la, lo], [nx[3], nx[4]]], { color: c, weight: 5 }).bindTooltip(`Ruta 9 km ${fmt(s, 1)} del recuadro: ${t} (24 h, pasos tapados)`).addTo(roadL);
+    window.L.polyline([[la, lo], [nx[3], nx[4]]], { color: c, weight: 5 }).bindTooltip(`Ruta 9 nueva: ${t} (a las 24 h, con pasos tapados)`).addTo(roadL);
   }
 }
 function spark(q) {
@@ -112,115 +130,61 @@ function drawCulv() {
     else if (net < -0.1) { col = '#22c55e'; txt = 'saca agua hacia afuera'; }
     const peak = Math.max(...q.map(Math.abs));
     window.L.circleMarker(c.ll, { radius: 9, color: '#0b2227', weight: 2, fillColor: col, fillOpacity: 1 })
-      .bindPopup(`<b>Paso probable ${c.id + 1}</b> · Ruta 9, km ${fmt(c.s, 1)} del recuadro<br>${S.culv === 'off' ? '<i>En este escenario está tapado; el gráfico muestra qué pasaría limpio.</i><br>' : ''}Según el modelo: <b>${txt}</b>. Pico: ${fmt(peak, 2)} m³/s (${fmt(peak * 3600)} m³/h).${spark(q)}<small>0–48 h; la raya marca el fin de la lluvia. Ubicación supuesta: verificar con la alcantarilla real y la prueba de las dos estacas.</small>`)
+      .bindPopup(`<b>Paso de agua probable ${c.id + 1}</b> · bajo la Ruta 9 nueva<br>${S.culv === 'off' ? '<i>En este escenario está tapado; el gráfico muestra qué pasaría limpio.</i><br>' : ''}Según el modelo: <b>${txt}</b>. Pico: ${fmt(peak, 2)} m³/s (${fmt(peak * 3600)} m³/h).${spark(q)}<small>0–48 h; la raya marca el fin de la lluvia. Ubicación supuesta: hay que confirmar en el lugar dónde está la alcantarilla real.</small>`)
       .addTo(culvL);
   }
 }
 function stats() {
-  const z = D.zones[run()]; if (!z) return;
+  const z = D.zones[run()]; if (!z) { $('stats').innerHTML = ''; $('stathead').textContent = ''; return; }
   const p = z['pueblo'], c = z['corredor SE'];
+  if (S.layer === 'rio') {
+    const zn = D.zones['dtm_180_on_norm'], zh = D.zones['dtm_180_on_high'];
+    $('stathead').textContent = 'En números: el río frente a la lluvia (180 mm, pasos limpios)';
+    $('stats').innerHTML = [
+      ['~4 m', 'tendría que subir el Bermejo sobre el nivel de la imagen satelital para tocar las calles más bajas'],
+      [`${fmt(zn.pueblo.frac10 * 100)} %`, 'del pueblo pasa los 10 cm con el río como en la imagen satelital'],
+      [`${fmt(zh.pueblo.frac10 * 100)} %`, 'del pueblo pasa los 10 cm con el río 2,5 m más alto: casi no cambia']
+    ].map(([b, t]) => `<div><b>${b}</b><small>${t}</small></div>`).join('');
+    return;
+  }
+  const riv = S.riv === 'high' ? ', río 2,5 m más alto' : '';
+  $('stathead').textContent = `En números, con este escenario (${S.rain} mm, pasos ${S.culv === 'off' ? 'tapados' : 'limpios'}${riv}${S.ter === 'dsm' ? ', satélite crudo' : ''}):`;
   $('stats').innerHTML = [
     [`${fmt(p.frac10 * 100)} %`, 'del pueblo pasa los 10 cm en algún momento'],
     [`${fmt(p.end_frac10 * 100)} %`, 'del pueblo sigue con más de 10 cm a las 48 h: son bajos sin salida'],
-    [`${fmt(c.frac30 * 100)} %`, 'de la franja Ruta 9–río hacia Mansilla pasa los 30 cm'],
-    [`${fmt(c.vol / 1000)} mil m³`, 'de agua juntada en esa franja al pico']
+    [`${fmt(c.frac30 * 100)} %`, 'de la franja entre la Ruta 9 y el río, hacia Mansilla, pasa los 30 cm'],
+    [`${fmt(c.vol / 1000)} mil m³`, 'de agua juntada en esa franja en el peor momento']
   ].map(([b, t]) => `<div><b>${b}</b><small>${t}</small></div>`).join('');
 }
 function bindSeg(id, k) {
-  $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; S[k] = b.dataset.v; if (k === 'layer' && S.layer !== 'anim') stop(); draw(); });
+  $(id).addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    S[k] = b.dataset.v;
+    if (k === 'layer' && LAYER_MODE[S.layer]) S.mode = LAYER_MODE[S.layer];
+    if (S.layer !== 'anim') stop();
+    draw();
+  });
 }
-function stop() { if (playing) { clearInterval(playing); playing = null; $('play').textContent = '▶'; } }
+function stop() { if (playing) { clearInterval(playing); playing = null; $('play').textContent = '▶'; $('play').setAttribute('aria-label', 'Reproducir'); } }
 function play() {
   if (playing) return stop();
-  S.layer = 'anim'; $('play').textContent = '❚❚';
-  playing = setInterval(() => { S.t = S.t % 16 + 1; $('tslider').value = S.t; draw(); }, 900);
+  S.layer = 'anim'; S.mode = 'flujo'; $('play').textContent = '❚❚'; $('play').setAttribute('aria-label', 'Pausar');
+  draw();
+  playing = setInterval(() => { S.t = S.t % 16 + 1; draw(); }, 900);
 }
-
-// ---------- charts
-function svgSize(el) { const w = el.clientWidth || 600, h = el.clientHeight || 300; el.setAttribute('viewBox', `0 0 ${w} ${h}`); return [w, h]; }
-let sideT = 24;
-function drawSides() {
-  const el = $('sides'); if (!el) return;
-  const [w, h] = svgSize(el), a = D.sides['dtm_180_off_norm'][sideT];
-  const m = { l: 44, r: 10, t: 14, b: 40 }, s0 = 15, s1 = 24.2, X = s => m.l + (s - s0) / (s1 - s0) * (w - m.l - m.r), Y = d => m.t + (1.5 - d) / 3.5 * (h - m.t - m.b);
-  let g = '';
-  for (const v of [-2, -1, 0, 1]) g += `<line x1="${m.l}" x2="${w - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v ? 'var(--line)' : 'var(--mute)'}"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v > 0 ? '+' : ''}${v} m</text>`;
-  const bw = Math.max(1.5, (w - m.l - m.r) / a.length * 0.8);
-  for (const [s, ne, sw] of a) {
-    if (s < s0 || s > s1) continue;
-    if (ne == null || sw == null) { g += `<rect x="${X(s) - bw / 2}" y="${Y(0) - 1}" width="${bw}" height="2" fill="var(--line)"/>`; continue; }
-    const d = Math.max(-2.2, Math.min(1.5, ne - sw));
-    g += `<rect x="${X(s) - bw / 2}" y="${Math.min(Y(d), Y(0))}" width="${bw}" height="${Math.abs(Y(d) - Y(0))}" fill="${d > 0 ? 'var(--acc)' : 'var(--ok)'}"/>`;
-  }
-  for (const [s, t] of D.landmarks) { g += `<line x1="${X(s)}" x2="${X(s)}" y1="${m.t}" y2="${h - m.b + 4}" stroke="var(--mute)" stroke-dasharray="3 3"/>`; }
-  const lab = [[18.22, 'pueblo ▸'], [20.23, '◂ pueblo'], [22.2, 'hacia Mansilla'], [16.2, 'campo NO']];
-  for (const [s, t] of lab) g += `<text x="${X(s)}" y="${h - m.b + 18}" text-anchor="middle">${t}</text>`;
-  g += `<text x="${X(s1)}" y="${h - 4}" text-anchor="end">km sobre la Ruta 9 (de noroeste a Mansilla)</text>`;
-  el.innerHTML = g;
-}
-function drawCulvChart() {
-  const el = $('culvchart'); if (!el) return;
-  const [w, h] = svgSize(el), key = 'dtm_180_on_norm';
-  const m = { l: 52, r: 12, t: 14, b: 34 }, X = i => m.l + i / 15 * (w - m.l - m.r), mx = 2, Y = v => m.t + (mx - v) / (2 * mx) * (h - m.t - m.b);
-  let g = '';
-  for (const v of [-2, -1, 0, 1, 2]) g += `<line x1="${m.l}" x2="${w - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v ? 'var(--line)' : 'var(--mute)'}"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v} m³/s</text>`;
-  g += `<line x1="${X(7)}" x2="${X(7)}" y1="${m.t}" y2="${h - m.b}" stroke="var(--mute)" stroke-dasharray="3 3"/><text x="${X(7) + 4}" y="${m.t + 10}">para de llover</text>`;
-  for (const i of [0, 3, 7, 11, 15]) g += `<text x="${X(i)}" y="${h - 12}" text-anchor="middle">${(i + 1) * 3} h</text>`;
-  const cols = ['#64748b', '#0ea5e9', '#c2410c', '#7c3aed', '#16a34a'];
-  D.culverts.forEach((c, k) => {
-    const q = c.q[key]; if (!q) return;
-    g += `<polyline fill="none" stroke="${cols[k % 5]}" stroke-width="2.4" points="${q.map((v, i) => `${X(i)},${Y(Math.max(-mx, Math.min(mx, v)))}`).join(' ')}"/>`;
-    const i = q.reduce((b, v, j) => Math.abs(v) > Math.abs(q[b]) ? j : b, 0);
-    g += `<text x="${X(i)}" y="${Y(q[i]) + (q[i] > 0 ? -6 : 14)}" fill="${cols[k % 5]}" style="fill:${cols[k % 5]};font-weight:700">paso ${c.id + 1}</text>`;
-  });
-  g += `<text x="${m.l + 4}" y="${Y(1.85)}">▲ entra desde afuera</text><text x="${m.l + 4}" y="${Y(-1.8)}">▼ sale hacia afuera</text>`;
-  el.innerHTML = g;
-  const c8 = D.culverts.find(c => c.id === 8), c7 = D.culverts.find(c => c.id === 7);
-  if (c8 && c7) {
-    const q8 = c8.q[key], q7 = c7.q[key];
-    $('culvtext').innerHTML = `180 mm, pasos limpios. El <b>paso ${c7.id + 1}</b> (sureste del pueblo) mete hasta ${fmt(Math.max(...q7) * 3600)} m³/h desde el campo hacia el lado del río, incluso después de que para de llover. El <b>paso ${c8.id + 1}</b>, más cerca de Mansilla, primero mete agua y, cuando se llena el bajo del lado del río, la devuelve: a las 48 h saca ${fmt(-Math.min(...q8) * 3600)} m³/h. Por eso no alcanza con decidir una sola vez si se abre o se cierra. Con los pasos limpios, la franja entre la ruta y el río junta un 10 % más de agua que con los pasos tapados (con 100 mm, un 30 % más), y dentro del pueblo no cambia casi nada.`;
-  }
-}
-function drawProfile() {
-  const el = $('profile'); if (!el) return;
-  const [w, h] = svgSize(el), P = D.profile;
-  const m = { l: 44, r: 10, t: 12, b: 36 }, d0 = P.d[0], d1 = P.d[P.d.length - 1], z0 = 54, z1 = 66;
-  const X = d => m.l + (d - d0) / (d1 - d0) * (w - m.l - m.r), Y = z => m.t + (z1 - z) / (z1 - z0) * (h - m.t - m.b);
-  let g = '';
-  for (const z of [56, 58, 60, 62, 64]) g += `<line x1="${m.l}" x2="${w - m.r}" y1="${Y(z)}" y2="${Y(z)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${Y(z) + 4}" text-anchor="end">${z} m</text>`;
-  const lv = 56.0;
-  const ln = (arr, st) => `<polyline fill="none" ${st} points="${P.d.map((d, i) => `${X(d)},${Y(Math.min(z1, arr[i]))}`).join(' ')}"/>`;
-  const fillPts = P.d.map((d, i) => `${X(d)},${Y(P.dtm[i])}`).join(' ');
-  g += `<polygon points="${X(d0)},${Y(z0)} ${fillPts} ${X(d1)},${Y(z0)}" fill="#c9a57a" opacity=".35"/>`;
-  g += `<rect x="${X(d0)}" y="${Y(lv)}" width="${X(-1290) - X(d0)}" height="${Y(z0) - Y(lv)}" fill="#3b82c4" opacity=".7"/>`;
-  for (const [dz, t] of [[2.5, '+2,5 m'], [4.2, '+4,2 m: toca las calles más bajas']]) g += `<line x1="${X(d0)}" x2="${X(-900)}" y1="${Y(lv + dz)}" y2="${Y(lv + dz)}" stroke="#3b82c4" stroke-dasharray="5 4"/><text x="${X(-1480)}" y="${Y(lv + dz) - 4}" style="fill:#3b82c4">río ${t}</text>`;
-  g += ln(P.dsm, 'stroke="var(--mute)" stroke-dasharray="3 3" stroke-width="1.5"') + ln(P.dtm, 'stroke="#8a5a3b" stroke-width="2.5"');
-  for (const r of P.road) g += `<rect x="${X(r) - 5}" y="${Y(62.5)}" width="10" height="${Y(61.3) - Y(62.5)}" fill="var(--acc)"/>`;
-  const lab = [[-1420, 'Bermejo'], [-500, 'pueblo'], [P.road[0] || 260, 'Ruta 9'], [1700, 'campo al este']];
-  for (const [d, t] of lab) g += `<text x="${X(d)}" y="${h - 12}" text-anchor="middle" style="font-weight:700">${t}</text>`;
-  el.innerHTML = g;
-}
-function drawRank() {
-  if (!$('rank')) return;
-  const rows = (D.rank['dtm_180_on_norm'] || []).slice(0, 9);
-  $('rank').querySelector('tbody').innerHTML = rows.map(r => `<tr><td><a href="#mapa" data-ll="${r.ll.join(',')}">${esc(r.n)}</a></td><td class="n">${fmt(r.frac * 100)} %</td><td class="n">${r.t == null ? '—' : fmt(r.t, 1) + ' h'}</td></tr>`).join('');
-  $('rank').addEventListener('click', e => { const a = e.target.closest('a[data-ll]'); if (!a) return; const [la, lo] = a.dataset.ll.split(',').map(Number); map.setView([la, lo], 17); });
-}
-// Tabla de auditoría de la versión de Claude: quitada en esta versión (la reemplazan las secciones de obras y fuentes).
-
 
 const PRESETS = {
   zonas: { layer: 'hmax', rain: '180', culv: 'on', riv: 'norm', ter: 'dtm' },
-  flujo: { layer: 'anim', rain: '180', culv: 'on', riv: 'norm', ter: 'dtm', t: 6 },
+  flujo: { layer: 'anim', rain: '180', culv: 'on', riv: 'norm', ter: 'dtm', t: 1 },
   rio: { layer: 'rio', rain: '180', culv: 'on', riv: 'norm', ter: 'dtm' }
 };
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function applyPreset(p) {
   stop();
-  Object.assign(S, PRESETS[p]);
-  if (p === 'flujo') { S.t = 6; $('tslider').value = 6; }
-  for (const b of $('presets').children) b.setAttribute('aria-pressed', String(b.dataset.p === p));
+  Object.assign(S, PRESETS[p], { mode: p });
+  if (p === 'flujo') { $('k-arrows').checked = true; if (reduceMotion) S.t = 8; }
   draw();
-  if (p === 'flujo') play();
+  if (p === 'flujo' && !reduceMotion) play();
 }
 
 async function init() {
@@ -275,17 +239,17 @@ async function init() {
       .bindPopup(`<b>${esc(p.s)} · ${esc(p.n)}</b><br>${esc(p.dir)}<br><small>Simulación 180 mm: ${esc(p.sim)}</small>`)
       .addTo(map);
   }
-  bindSeg('c-layer', 'layer'); bindSeg('c-rain', 'rain'); bindSeg('c-culv', 'culv'); bindSeg('c-riv', 'riv'); bindSeg('c-ter', 'ter');
+  bindSeg('c-layer', 'layer'); bindSeg('c-view', 'layer'); bindSeg('c-rain', 'rain'); bindSeg('c-culv', 'culv'); bindSeg('c-riv', 'riv'); bindSeg('c-ter', 'ter');
+  $('c-rview').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.v === 'rio') { S.layer = 'rio'; S.riv = 'norm'; } else { S.layer = 'hmax'; S.riv = 'high'; }
+    draw();
+  });
   for (const id of ['k-arrows', 'k-road', 'k-culv']) $(id).addEventListener('change', draw);
-  $('tslider').addEventListener('input', e => { stop(); S.t = +e.target.value; S.layer = 'anim'; draw(); });
+  $('tslider').addEventListener('input', e => { stop(); S.t = +e.target.value; S.layer = 'anim'; S.mode = 'flujo'; draw(); });
   $('play').addEventListener('click', play);
-  if ($('sides-t')) $('sides-t').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sideT = +b.dataset.v; for (const x of $('sides-t').children) x.setAttribute('aria-pressed', String(x === b)); drawSides(); });
   $('presets').addEventListener('click', e => { const b = e.target.closest('button'); if (b) applyPreset(b.dataset.p); });
-  for (const id of ['c-layer', 'c-rain', 'c-culv', 'c-riv', 'c-ter']) $(id).addEventListener('click', () => { for (const b of $('presets').children) b.setAttribute('aria-pressed', 'false'); });
-  draw(); drawRank();
-  const charts = () => { drawSides(); drawCulvChart(); drawProfile(); };
-  const ro = new ResizeObserver(charts); for (const id of ['sides', 'culvchart', 'profile']) if ($(id)) ro.observe($(id));
-  charts();
+  draw();
 }
 const shareText = () => $('ptext').innerText.trim();
 const SITE_URL = 'https://villa-escolar.netlify.app';
