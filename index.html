@@ -236,6 +236,11 @@ footer{padding:22px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
 .maplegend i.r9n{width:26px;height:6px;background:#111;border:1px solid #fff;display:inline-block}
 .maplegend i.r9v{width:26px;height:0;border-top:4px dashed #d97706;display:inline-block}
 table.obras td{vertical-align:top}
+.presetbar{display:flex;justify-content:flex-end;margin:-6px 0 12px}
+.resetbtn{background:transparent;color:#eaf3f1;border:1px solid #3b6b73;border-radius:8px;padding:7px 14px;min-height:40px;font-weight:700;font-size:15px}
+.resetbtn:hover{border-color:#fde68a;color:#fde68a}
+.mapcol .maplegend{margin-top:0;gap:6px 14px;font-size:14px}
+@media(max-width:760px){.presetbar{margin:-4px 0 10px}.resetbtn{min-height:42px;font-size:14px}.mapcol .maplegend{gap:6px 12px;font-size:13.5px}.mapcol .maplegend i.dot{width:21px;height:21px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -275,9 +280,8 @@ table.obras td{vertical-align:top}
     <h2>Cómo corre el agua</h2>
     <ul>
      <li>El pueblo está sobre una <strong>loma natural</strong>, entre el Bermejo (a poco más de 1 km al oeste del centro) y la Ruta 9 asfaltada (al noreste). La parte más alta está del lado del río; desde ahí el terreno baja sobre todo hacia el <strong>sur y el sudoeste</strong> (la laguna) y, en menor medida, hacia la ruta.</li>
-     <li>Una parte va hacia la <b>Ruta 9 nueva (asfaltada)</b>, que bordea el pueblo por el noreste y sale por sus pasos.</li>
+     <li>Una parte va hacia la <b>Ruta 9 asfaltada</b>, que bordea el pueblo por el noreste y sale por sus desaguaderos.</li>
      <li>Otra parte va hacia el <b>sur, a la laguna</b>.</li>
-     <li>La <b>Ruta 9 vieja</b> es la continuación de <b>Luciano Leguizamón</b> cuando sale del pueblo hacia Mansilla, y bordea o sigue cerca del río. No es la <b>Ruta 9 asfaltada</b>.</li>
     </ul>
    </article>
    <article class="rio">
@@ -287,7 +291,7 @@ table.obras td{vertical-align:top}
      <li>El pueblo está más alto que el río, sobre su loma de orilla.</li>
      <li>Según el terreno del satélite, el río tendría que subir unos <b>4 m</b> sobre el nivel que tenía en la imagen satelital para tocar las calles más bajas.</li>
      <li>En el simulador, con el río <b>2,5 m más alto</b>, la parte del pueblo con más de 10 cm <b>no cambia: 19 %</b>.</li>
-     <li>Hoy el problema principal es la lluvia sin salida, pero no se puede descartar que una crecida extrema del Bermejo combinada con el río Paraguay alto supere esos 4 m: con el Paraguay alto, el Bermejo desagota más lento y se frena (efecto remanso). Al río se lo vigila aparte.</li>
+     <li>Hoy el problema principal es la lluvia sin salida, pero no se puede descartar que una crecida extrema del Bermejo combinada con el río Paraguay alto supere esos 4 m: con el Paraguay alto, el Bermejo desagota más lento y se frena (efecto remanso).</li>
     </ul>
    </article>
   </div>
@@ -297,12 +301,13 @@ table.obras td{vertical-align:top}
 <section class="mapband" id="mapa">
  <div class="wrap">
   <h2>Mapa y simulador</h2>
-  <p class="lead">Elegí una de las 3 vistas: cada una muestra solo lo que hace falta. Tocá una letra violeta (institución) o un círculo de color (paso de agua bajo la ruta) para ver el detalle.</p>
+  <p class="lead">Elegí una de las 3 vistas: cada una muestra solo lo que hace falta. Tocá una letra violeta (institución) o un círculo de color (desaguadero bajo la ruta) para ver el detalle.</p>
   <div class="presets" id="presets" role="group" aria-label="Qué querés ver">
    <button data-p="zonas" aria-pressed="true"><span>1 · Zonas inundables</span><small>Dónde se junta el agua</small></button>
    <button data-p="flujo" aria-pressed="false"><span>2 · Cómo corre el agua</span><small>Hora por hora</small></button>
    <button data-p="rio" aria-pressed="false"><span>3 · ¿Y si sube el Bermejo?</span><small>Crecida del río</small></button>
   </div>
+  <div class="presetbar"><button type="button" id="reset-map" class="resetbtn" title="Volver a la vista y los controles iniciales">↺ Resetear mapa</button></div>
   <div class="mapgrid">
    <div class="mapcol">
     <div id="map" role="application" aria-label="Mapa de simulación de anegamiento"></div>
@@ -311,6 +316,17 @@ table.obras td{vertical-align:top}
      <div class="timebar"><button id="play" type="button" class="playbtn" aria-label="Reproducir">▶</button><input type="range" id="tslider" min="1" max="16" value="6" aria-label="Hora desde que empieza a llover"></div>
      <div class="ticks" aria-hidden="true"><span>3 h</span><span>24 h · para de llover</span><span>48 h</span></div>
     </div>
+
+   <div class="maplegend" aria-label="Referencias del mapa">
+    <span><i class="dot">E</i> EPES N° 20</span>
+    <span><i class="dot">H</i> Hospital</span>
+    <span><i class="dot">M</i> Municipalidad</span>
+    <span><i class="dot">C</i> Comisaría</span>
+    <span><i class="lag"></i> Laguna al sur</span>
+    <span><i class="r9n"></i> Ruta 9 asfaltada</span>
+    <span><i class="r9v"></i> Ruta 9 vieja</span>
+    <span><i class="town"></i> Borde del pueblo</span>
+   </div>
    </div>
    <div class="ctl">
     <div class="explain" aria-live="polite"><h3 id="ex-title"></h3><p id="ex-text"></p></div>
@@ -327,7 +343,7 @@ table.obras td{vertical-align:top}
      <div class="seg" id="c-rain"><button data-v="100" aria-pressed="false">100 mm</button><button data-v="180" aria-pressed="true">180 mm</button></div>
     </div>
     <div class="grp" data-modes="zonas rio">
-     <h4>Pasos de agua bajo la Ruta 9 nueva</h4>
+     <h4>Desaguaderos bajo la Ruta 9 asfaltada</h4>
      <div class="seg" id="c-culv"><button data-v="on" aria-pressed="true">Limpios</button><button data-v="off" aria-pressed="false">Tapados</button></div>
     </div>
     <h4>Referencias</h4>
@@ -350,19 +366,9 @@ table.obras td{vertical-align:top}
      <h4>Qué dibujar encima</h4>
      <label class="chk"><input type="checkbox" id="k-arrows" checked> Flechas: hacia dónde corre el agua</label>
      <label class="chk"><input type="checkbox" id="k-road" checked> Ruta pintada según de qué lado está más alta el agua</label>
-     <label class="chk"><input type="checkbox" id="k-culv" checked> Pasos de agua probables (tocá uno)</label>
+     <label class="chk"><input type="checkbox" id="k-culv" checked> Desaguaderos probables (tocá uno)</label>
     </details>
    </div>
-  </div>
-  <div class="maplegend" aria-label="Referencias del mapa">
-   <span><i class="dot">E</i> EPES N° 20</span>
-   <span><i class="dot">H</i> Hospital</span>
-   <span><i class="dot">M</i> Municipalidad</span>
-   <span><i class="dot">C</i> Comisaría</span>
-   <span><i class="lag"></i> Laguna al sur</span>
-   <span><i class="r9n"></i> Ruta 9 nueva (asfaltada)</span>
-   <span><i class="r9v"></i> Ruta 9 vieja (continuación de Luciano Leguizamón)</span>
-   <span><i class="town"></i> Borde del pueblo</span>
   </div>
   <p class="stathead" id="stathead"></p>
   <div class="stat" id="stats"></div>
@@ -427,8 +433,8 @@ Qué podemos preparar:
  <div class="wrap">
   <h2>Fuentes verificadas</h2>
   <div class="grid">
-   <article><h3>Google Maps y OpenStreetMap</h3><p>De Google Maps: nombres de calles, las 4 instituciones en su posición real y la Ruta 9 nueva asfaltada. De <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>: trazado de calles, río y laguna. El <a href="https://es.wheretheywent.org/argentina/formosa/epes-n-20-dr-nicolas-avellaneda/">padrón oficial de establecimientos educativos (2025)</a> ubica a la EPES N° 20 sobre Av. Sarmiento y la anota como “ex Ruta N° 9”; esa referencia es del padrón y no coincide con el mapa: Av. Sarmiento no fue la Ruta 9. La Ruta 9 vieja es la continuación de Luciano Leguizamón hacia Mansilla.</p></article>
-   <article><h3>Copernicus DEM 30 m + simulación propia</h3><p><a href="https://registry.opendata.aws/copernicus-dem/">Copernicus GLO-30</a>, corregido con <a href="https://esa-worldcover.org/">ESA WorldCover</a>. Simulación 2D con escenarios de 100 y 180 mm, pasos limpios o tapados y río +2,5 m. La grilla de 30 m no ve cunetas.</p></article>
+   <article><h3>Google Maps y OpenStreetMap</h3><p>De Google Maps: nombres de calles, las 4 instituciones en su posición real y la Ruta 9 asfaltada. De <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>: trazado de calles, río y laguna.</p></article>
+   <article><h3>Copernicus DEM 30 m + simulación propia</h3><p><a href="https://registry.opendata.aws/copernicus-dem/">Copernicus GLO-30</a>, corregido con <a href="https://esa-worldcover.org/">ESA WorldCover</a>. Simulación 2D con escenarios de 100 y 180 mm, desaguaderos limpios o tapados y río +2,5 m. La grilla de 30 m no ve cunetas.</p></article>
    <article><h3>Servicio Meteorológico Nacional (SMN)</h3><p><a href="https://repositorio.smn.gob.ar/bitstream/handle/20.500.12160/3355/0066CL2026.pdf?isAllowed=y&seq=1">Pronóstico trimestral diciembre 2026 – febrero 2027</a>: lluvias superiores a la normal en Formosa. Alerta roja del 18–19/12/2026 para el Depto. Laishí, 100–180 mm, según <a href="https://www.cadena3.com/noticia/sociedad/alerta-roja-por-tormentas-en-chaco-corrientes-y-formosa-esperan-lluvias-de-hasta-180-milimetros_623045">Cadena 3 (18/12/2026)</a>; de ahí salen los 100 y 180 mm del simulador.</p></article>
    <article><h3>COREBE</h3><p><a href="https://corebe.org.ar/wp-content/uploads/2022/05/parte-hidrologico.pdf">Parte hidrológico del 17/12/2026</a> (el enlace muestra siempre el último parte publicado, así que hoy puede mostrar otra fecha): estación General Mansilla, sobre el Bermejo, 4,36 m el 16/12 y “s/c” (sin comunicación) el 17/12; máximo registrado 7,55 m. Contacto: <a href="mailto:sih@corebe.org.ar">sih@corebe.org.ar</a>.</p></article>
    <article><h3>Instituto Nacional del Agua (INA)</h3><p><a href="https://alerta.ina.gob.ar/ina/06-INFORMES/diario/pdf/reporte_diario_2026-12-18.pdf">Reporte diario del 18/12/2026</a>: Puerto Formosa, sobre el río Paraguay, 8,20 m en ascenso (alerta 7,80 m, evacuación 8,30 m).</p></article>

@@ -2,6 +2,7 @@
 const $ = id => document.getElementById(id);
 const layerUrl = p => (window.VE_LAYERS && window.VE_LAYERS[p]) || p;
 const S = { mode: 'zonas', layer: 'hmax', rain: '180', culv: 'on', riv: 'norm', ter: 'dtm', t: 6 };
+let initView = null;
 let D = null, map = null, base = null, over = null, arrowsL = null, roadL = null, culvL = null, playing = null;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = (x, d = 0) => Number(x).toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -22,8 +23,8 @@ const LABELS = [
   { ll: [-26.62935, -58.67375], n: 'Laguna al sur', c: 'lag', size: [84, 18], anchor: [42, 9] }
 ];
 const RUTAS = [
-  { ll: [-26.6196, -58.6676], n: 'Ruta 9 nueva (asfaltada)', c: 'rt9n', size: [150, 20], anchor: [-8, 10] },
-  { ll: [-26.636133, -58.664027], n: 'Ruta 9 vieja · continuación de Luciano Leguizamón', c: 'rt9v', size: [230, 20], anchor: [20, 34] }
+  { ll: [-26.6196, -58.6676], n: 'Ruta 9 asfaltada', c: 'rt9n', size: [150, 20], anchor: [-8, 10] },
+  { ll: [-26.636133, -58.664027], n: 'Ruta 9 vieja', c: 'rt9v', size: [230, 20], anchor: [20, 34] }
 ];
 const VISTA_PUEBLO = [[-26.6345, -58.6825], [-26.6155, -58.6565]];
 const VISTA_ZONA = [[-26.645, -58.690], [-26.605, -58.635]];
@@ -63,7 +64,7 @@ function explain() {
   if (lay === 'tfirst') return ['Qué se moja primero', `Con ${mm}, cada color indica a qué hora ese lugar pasa los 10 cm de agua: rojo en las primeras horas, amarillo claro recién al final.`];
   if (lay === 'rio') return ['¿Hasta dónde llegaría el Bermejo?', 'Cada color dice cuántos metros tendría que subir el río para que el agua llegue a ese lugar. Las calles más bajas del pueblo recién se alcanzan con unos 4 m más.'];
   if (S.mode === 'rio' && S.riv === 'high') return ['Lluvia con el río 2,5 m más alto', `Misma lluvia de ${mm}, pero con el Bermejo 2,5 m más alto todo el tiempo. Dentro del pueblo casi no cambia: el problema sigue siendo la lluvia que no tiene salida.`];
-  return ['Dónde se junta el agua', `Altura máxima que alcanza el agua con ${mm} de lluvia: cuanto más oscuro el azul, más agua. Probá cambiar la lluvia o tapar los pasos de agua bajo la ruta.`];
+  return ['Dónde se junta el agua', `Altura máxima que alcanza el agua con ${mm} de lluvia: cuanto más oscuro el azul, más agua. Probá cambiar la lluvia o tapar los desaguaderos bajo la ruta.`];
 }
 function draw() {
   sync();
@@ -82,9 +83,9 @@ function draw() {
   drawArrows(); drawRoad(); drawCulv(); stats();
   const n = [];
   if (S.ter === 'dsm') n.push('Satélite crudo: techos y árboles cuentan como "terreno". Comparalo con el corregido para ver cuánto cambia.');
-  if (lay === 'rio') n.push(S.culv === 'off' ? 'Pasos tapados: la ruta funciona como un dique y frena al río.' : 'Pasos limpios: el río puede dar la vuelta por los campos y pasar bajo la ruta.');
+  if (lay === 'rio') n.push(S.culv === 'off' ? 'Desaguaderos tapados: la ruta funciona como un dique y frena al río.' : 'Desaguaderos limpios: el río puede dar la vuelta por los campos y pasar bajo la ruta.');
   if (S.riv === 'high' && lay !== 'rio') n.push('Río 2,5 m más alto que en la imagen satelital durante todo el evento: escenario ilustrativo.');
-  if (S.culv === 'off' && lay !== 'rio') n.push('Pasos tapados: la Ruta 9 funciona como un dique.');
+  if (S.culv === 'off' && lay !== 'rio') n.push('Desaguaderos tapados: la Ruta 9 funciona como un dique.');
   $('scn-note').textContent = n.join(' ');
 }
 function drawArrows() {
@@ -110,7 +111,7 @@ function drawRoad() {
     const [s, ne, sw, la, lo] = a[i], nx = a[i + 1];
     let c = '#cbd5d3', t = 'sin agua a los dos lados';
     if (ne != null && sw != null) { const d = ne - sw; if (d > 0.05) { c = '#f97316'; t = `afuera más alto por ${fmt(d * 100)} cm`; } else if (d < -0.05) { c = '#22c55e'; t = `lado pueblo/río más alto por ${fmt(-d * 100)} cm`; } else { c = '#fde047'; t = 'casi parejo'; } }
-    window.L.polyline([[la, lo], [nx[3], nx[4]]], { color: c, weight: 5 }).bindTooltip(`Ruta 9 nueva: ${t} (a las 24 h, con pasos tapados)`).addTo(roadL);
+    window.L.polyline([[la, lo], [nx[3], nx[4]]], { color: c, weight: 5 }).bindTooltip(`Ruta 9 asfaltada: ${t} (a las 24 h, con desaguaderos tapados)`).addTo(roadL);
   }
 }
 function spark(q) {
@@ -130,7 +131,7 @@ function drawCulv() {
     else if (net < -0.1) { col = '#22c55e'; txt = 'saca agua hacia afuera'; }
     const peak = Math.max(...q.map(Math.abs));
     window.L.circleMarker(c.ll, { radius: 9, color: '#0b2227', weight: 2, fillColor: col, fillOpacity: 1 })
-      .bindPopup(`<b>Paso de agua probable ${c.id + 1}</b> · bajo la Ruta 9 nueva<br>${S.culv === 'off' ? '<i>En este escenario está tapado; el gráfico muestra qué pasaría limpio.</i><br>' : ''}Según el modelo: <b>${txt}</b>. Pico: ${fmt(peak, 2)} m³/s (${fmt(peak * 3600)} m³/h).${spark(q)}<small>0–48 h; la raya marca el fin de la lluvia. Ubicación supuesta: hay que confirmar en el lugar dónde está la alcantarilla real.</small>`)
+      .bindPopup(`<b>Desaguadero probable ${c.id + 1}</b> · bajo la Ruta 9 asfaltada<br>${S.culv === 'off' ? '<i>En este escenario está tapado; el gráfico muestra qué pasaría limpio.</i><br>' : ''}Según el modelo: <b>${txt}</b>. Pico: ${fmt(peak, 2)} m³/s (${fmt(peak * 3600)} m³/h).${spark(q)}<small>0–48 h; la raya marca el fin de la lluvia. Ubicación supuesta: hay que confirmar en el lugar dónde está la alcantarilla real.</small>`)
       .addTo(culvL);
   }
 }
@@ -139,7 +140,7 @@ function stats() {
   const p = z['pueblo'], c = z['corredor SE'];
   if (S.layer === 'rio') {
     const zn = D.zones['dtm_180_on_norm'], zh = D.zones['dtm_180_on_high'];
-    $('stathead').textContent = 'En números: el río frente a la lluvia (180 mm, pasos limpios)';
+    $('stathead').textContent = 'En números: el río frente a la lluvia (180 mm, desaguaderos limpios)';
     $('stats').innerHTML = [
       ['~4 m', 'tendría que subir el Bermejo sobre el nivel de la imagen satelital para tocar las calles más bajas'],
       [`${fmt(zn.pueblo.frac10 * 100)} %`, 'del pueblo pasa los 10 cm con el río como en la imagen satelital'],
@@ -148,7 +149,7 @@ function stats() {
     return;
   }
   const riv = S.riv === 'high' ? ', río 2,5 m más alto' : '';
-  $('stathead').textContent = `En números, con este escenario (${S.rain} mm, pasos ${S.culv === 'off' ? 'tapados' : 'limpios'}${riv}${S.ter === 'dsm' ? ', satélite crudo' : ''}):`;
+  $('stathead').textContent = `En números, con este escenario (${S.rain} mm, desaguaderos ${S.culv === 'off' ? 'tapados' : 'limpios'}${riv}${S.ter === 'dsm' ? ', satélite crudo' : ''}):`;
   $('stats').innerHTML = [
     [`${fmt(p.frac10 * 100)} %`, 'del pueblo pasa los 10 cm en algún momento'],
     [`${fmt(p.end_frac10 * 100)} %`, 'del pueblo sigue con más de 10 cm a las 48 h: son bajos sin salida'],
@@ -193,6 +194,7 @@ async function init() {
   map.attributionControl.setPrefix(false).addAttribution('Terreno: Copernicus GLO-30 · Calles: © OpenStreetMap · Simulación propia');
   // Arranca centrado en el pueblo (con la laguna al sur) para que las 4 instituciones se distingan; con "−" se ve toda la zona.
   map.fitBounds(VISTA_PUEBLO);
+  initView = { c: map.getCenter(), z: map.getZoom() };
   const VistaCtl = window.L.Control.extend({ options: { position: 'topleft' }, onAdd() {
     const box = window.L.DomUtil.create('div', 'leaflet-bar vista-ctl');
     for (const [txt, bnd, t] of [['Pueblo', VISTA_PUEBLO, 'Ver el pueblo de cerca'], ['Toda la zona', VISTA_ZONA, 'Ver toda la zona, hasta Mansilla']]) {
@@ -212,8 +214,8 @@ async function init() {
   for (const s of D.streets) { const l = window.L.polyline(s.p, { color: '#1f2933', weight: s.k === 'residential' ? 1.6 : 1.2, opacity: .75, renderer: r0 }); if (s.n) l.bindTooltip(esc(s.n), { sticky: true }); l.addTo(stL); }
   // Ruta 9 vieja: continuación de Luciano Leguizamón al salir del pueblo hacia Mansilla, cerca del río
   if (D.ruta9_vieja) window.L.polyline(D.streets[D.ruta9_vieja.street_idx].p, { color: '#a16207', weight: 5, opacity: .9, dashArray: '10 6', renderer: r0 })
-    .bindTooltip('Ruta 9 vieja · continuación de Luciano Leguizamón hacia Mansilla', { sticky: true }).addTo(stL);
-  for (const p of D.road) window.L.polyline(p, { color: '#000', weight: 0, opacity: 0, renderer: r0 }).bindTooltip('Ruta 9 nueva (asfaltada)', { sticky: true }).addTo(stL);
+    .bindTooltip('Ruta 9 vieja', { sticky: true }).addTo(stL);
+  for (const p of D.road) window.L.polyline(p, { color: '#000', weight: 0, opacity: 0, renderer: r0 }).bindTooltip('Ruta 9 asfaltada', { sticky: true }).addTo(stL);
   for (const b of D.buildings) window.L.polygon(b, { color: '#111', weight: .5, fillColor: '#fff', fillOpacity: .6, interactive: false, renderer: r0 }).addTo(map);
   window.L.polygon(D.town, { color: '#fff', weight: 1.5, dashArray: '4 4', fill: false, interactive: false }).addTo(map);
   arrowsL = window.L.layerGroup().addTo(map); roadL = window.L.layerGroup().addTo(map); culvL = window.L.layerGroup().addTo(map);
@@ -249,6 +251,16 @@ async function init() {
   $('tslider').addEventListener('input', e => { stop(); S.t = +e.target.value; S.layer = 'anim'; S.mode = 'flujo'; draw(); });
   $('play').addEventListener('click', play);
   $('presets').addEventListener('click', e => { const b = e.target.closest('button'); if (b) applyPreset(b.dataset.p); });
+  $('reset-map').addEventListener('click', () => {
+    stop();
+    for (const id of ['k-arrows', 'k-road', 'k-culv']) $(id).checked = true;
+    const adv = document.querySelector('details.adv'); if (adv) adv.open = false;
+    map.closePopup();
+    applyPreset('zonas');
+    S.t = 6; $('tslider').value = 6;
+    if (initView) map.setView(initView.c, initView.z, { animate: false });
+    draw();
+  });
   draw();
 }
 const shareText = () => $('ptext').innerText.trim();
