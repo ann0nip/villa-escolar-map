@@ -6,6 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Villa Escolar: dónde se junta el agua y cómo corre</title>
 <meta name="description" content="Plan preventivo vecinal para Villa Escolar (Formosa), verano 2026–2027: dónde se junta el agua de lluvia, mapa y emulador interactivo, propuestas de obras y fuentes verificadas.">
+<meta property="og:title" content="Villa Escolar: dónde se junta el agua y cómo corre">
+<meta property="og:description" content="Plan preventivo vecinal para Villa Escolar (Formosa): dónde se junta el agua de lluvia, mapa y emulador interactivo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://villa-escolar.netlify.app">
+<meta property="og:locale" content="es_AR">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <style>
 :root{color-scheme:light;--bg:#ffffff;--ink:#13201f;--mute:#4b5b5a;--line:#dfe5e3;--deep:#0e2f36;--deep2:#163f47;--on:#eaf3f1;--acc:#c2410c;--accs:#fff1e8;--ok:#15803d;--oks:#ebf7ee;--card:#f6f8f7;--blue:#1d4f9c;--blues:#eaf1fb}
@@ -147,6 +152,15 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .share{background:var(--deep);color:var(--on)}
 .share .box{background:#0b2227;border-radius:10px;padding:18px 20px;white-space:pre-wrap;font-size:17px;line-height:1.55;max-width:72ch}
 .share button{background:#e6f5c8;color:#0e2f36;border:0;border-radius:8px;padding:10px 16px;font-weight:700;min-height:44px;margin-top:12px}
+.sharebtns{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}
+.share .sbtn{display:inline-flex;align-items:center;background:#163f47;color:#eaf3f1;border:1px solid #3a6a72;border-radius:8px;padding:10px 16px;font-weight:700;min-height:44px;margin-top:12px;text-decoration:none}
+.share .sbtn:hover{background:#1f525c}
+.share #copied{margin-top:12px;font-weight:700;color:#e6f5c8}
+.sharehint{font-size:15px;color:#cfe2de;margin:12px 0 0;max-width:72ch}
+.aviso{background:var(--card);border-top:1px solid var(--line);padding:20px 0;color:var(--mute);font-size:15px}
+.aviso .box{border-left:4px solid #94a3b8;padding:4px 0 4px 14px;max-width:90ch}
+.aviso p{margin:.25em 0}
+.aviso b{color:var(--ink)}
 .src .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:16px}
 .src article{background:var(--card);border-radius:10px;padding:14px 16px}
 .src article h3{font-size:18px}
@@ -184,7 +198,7 @@ table.obras td{vertical-align:top}
   <li><a href="#claves">3 claves</a></li>
   <li><a href="#mapa">Mapa y emulador</a></li>
   <li><a href="#obras">Qué hacer</a></li>
-  <li><a href="#vecinos">Fotos vecinales</a></li>
+  <li><!-- <a href="#vecinos">Fotos vecinales</a> --></li>
   <li><a href="#fuentes">Fuentes</a></li>
  </ul>
 </div></nav>
@@ -212,10 +226,10 @@ table.obras td{vertical-align:top}
     <span class="num">2</span>
     <h2>Cómo corre el agua</h2>
     <ul>
-     <li>El pueblo está sobre una <b>loma natural junto al Bermejo</b>. El terreno baja <b>desde el río</b> hacia la ruta.</li>
+     <li>El pueblo está sobre una <strong>loma natural</strong>, entre el Bermejo (a ~1 km al oeste del centro) y la Ruta 9 asfaltada (al noreste). La parte más alta está del lado del río; desde ahí el terreno baja sobre todo hacia el <strong>sur y el sudeste</strong>, hacia la laguna, y casi no baja hacia la ruta.</li>
      <li>Una parte va hacia la <b>Ruta 9 nueva (asfaltada)</b>, que bordea el pueblo por el noreste y sale por sus pasos.</li>
      <li>Otra parte va hacia el <b>sur, a la laguna</b>.</li>
-     <li>La <b>Ruta 9 vieja</b> es la <b>Av. Sarmiento</b> (“ex Ruta 9”), que cruza el pueblo por el medio. No es la ruta asfaltada del borde.</li>
+     <li>La <b>Ruta 9 vieja</b> es la continuación de <b>Luciano Leguizamón</b> cuando sale del pueblo hacia Mansilla, y bordea o sigue cerca del río. No es la <b>Ruta 9 asfaltada</b>.</li>
     </ul>
    </article>
    <article class="rio">
@@ -225,7 +239,7 @@ table.obras td{vertical-align:top}
      <li>El pueblo está más alto que el río, sobre su loma de orilla.</li>
      <li>Según el terreno del satélite, el río tendría que subir unos <b>4 m</b> sobre su nivel de entonces para tocar las calles más bajas.</li>
      <li>En el emulador, con el río <b>2,5 m más alto</b>, la parte del pueblo con más de 10 cm <b>no cambia: 19 %</b>.</li>
-     <li>Lo que inunda es la lluvia sin salida. Al río se lo vigila aparte.</li>
+     <li>Hoy el problema principal es la lluvia sin salida, pero no se puede descartar que una crecida extrema del Bermejo combinada con el río Paraguay alto supere esos 4 m (efecto remanso). Al río se lo vigila aparte.</li>
     </ul>
    </article>
   </div>
@@ -279,7 +293,7 @@ table.obras td{vertical-align:top}
    <span><i class="dot">C</i> Comisaría</span>
    <span><i class="lag"></i> Laguna al sur</span>
    <span><i class="r9n"></i> Ruta 9 nueva (asfaltada)</span>
-   <span><i class="r9v"></i> Ruta 9 vieja (Av. Sarmiento)</span>
+   <span><i class="r9v"></i> Ruta 9 vieja (continuación de Luciano Leguizamón)</span>
    <span><i class="town"></i> Borde del pueblo</span>
   </div>
   <div class="stat" id="stats"></div>
@@ -287,37 +301,23 @@ table.obras td{vertical-align:top}
  </div>
 </section>
 
-<section class="band" id="instituciones">
- <div class="wrap">
-  <h2>Las 4 instituciones</h2>
-  <div class="scroll"><table>
-   <thead><tr><th>Institución</th><th>Ubicación (Google Maps)</th><th>Coordenadas</th><th>Simulación con 180 mm</th></tr></thead>
-   <tbody>
-    <tr><td><span class="tag">E</span><b>EPES N° 20 "Dr. Nicolás Avellaneda"</b></td><td>Av. Domingo F. Sarmiento (Ruta 9 vieja)</td><td class="n">-26,62411 · -58,67245</td><td>Seca.</td></tr>
-    <tr><td><span class="tag">H</span><b>Hospital de Villa Escolar</b></td><td>Villa Escolar</td><td class="n">-26,62250 · -58,67043</td><td>Seca (5–30 cm en algunas calles cercanas).</td></tr>
-    <tr><td><span class="tag">M</span><b>Municipalidad de Villa Escolar</b></td><td>Av. Ricardo Arruabarrena</td><td class="n">-26,62410 · -58,66972</td><td>Seca (5–30 cm en algunas calles cercanas).</td></tr>
-    <tr><td><span class="tag">C</span><b>Comisaría de Villa Escolar</b></td><td>Av. Sarmiento (Ruta 9 vieja)</td><td class="n">-26,62160 · -58,67071</td><td>Seca (5–30 cm en algunas calles cercanas).</td></tr>
-    <tr><td>Laguna al sur <span class="small">(referencia natural)</span></td><td>Sur del pueblo</td><td class="n">-26,6311 · -58,6769</td><td>30–60 cm: es el bajo hacia donde va el agua del sur.</td></tr>
-   </tbody>
-  </table></div>
- </div>
-</section>
 
 <section class="band" id="obras">
  <div class="wrap">
   <h2>Qué hacer: dónde, en qué dirección y cómo</h2>
   <div class="scroll"><table class="obras">
    <thead><tr><th>Eje</th><th>Dónde</th><th>En qué dirección</th><th>Cómo</th></tr></thead>
-   <tbody>
-    <tr><td><b>1 · Cunetas y salidas</b></td><td>Sur y sudoeste del pueblo, hacia la laguna, y los desagües que van a los pasos bajo la Ruta 9 nueva.</td><td>Desde la salida (el punto más bajo) hacia adentro del pueblo.</td><td>Limpiar y perfilar con máquina o pala, con pendiente continua hacia la salida.</td></tr>
-    <tr><td><b>2 · Pasos bajo la Ruta 9 nueva</b></td><td>Cada paso existente bajo la ruta asfaltada.</td><td>Dejar salir el agua del pueblo hacia afuera; frenarla si afuera está más alta.</td><td>Una estaca pintada de cada lado. Abrir solo si el lado del pueblo está más alto. Revisar cada 3 o 4 horas mientras llueve.</td></tr>
-    <tr><td><b>3 · Motobombas</b></td><td>Solo puntos chicos: manzanas bajas del sur y sudoeste.</td><td>Hacia cunetas destapadas que salgan a la laguna o a los pasos.</td><td>Bombas móviles. No alcanzan para vaciar el pueblo.</td></tr>
-    <tr><td><b>4 · Río y pruebas vecinales</b></td><td>Barranca del Bermejo, estación COREBE de General Mansilla y esquinas del pueblo.</td><td>Seguir el río semana a semana y registrar cada lluvia.</td><td>Regla pintada en la barranca, leída mañana y tarde. Pedir a COREBE el dato de Mansilla (<a href="mailto:sih@corebe.org.ar">sih@corebe.org.ar</a>). Fotos vecinales con esquina y hora.</td></tr>
+      <tbody>
+    <tr><td><b>1 · Cunetas y salidas</b></td><td>Sur y sudoeste del pueblo, hacia la laguna, y desagües hacia la Ruta 9 asfaltada.</td><td>Desde la salida (el punto más bajo) hacia adentro del pueblo.</td><td>Limpiar y perfilar con máquina o pala, con pendiente continua hacia la salida.</td></tr>
+    <tr><td><b>2 · Ruta 9 asfaltada y calles bajas</b></td><td>Tramos bajos de la Ruta 9 asfaltada camino a Mansilla y esquinas bajas del sur y sudoeste.</td><td>Preventivo y durante lluvias fuertes.</td><td>Señalizar y avisar dónde se acumula agua (el pueblo no tiene compuertas ni puede intervenir la ruta provincial, pero sí advertir para evitar cortes sorpresivos o vehículos encajados y elevar el reclamo a Vialidad).</td></tr>
+    <tr><td><b>3 · Motobombas (si se consiguen)</b></td><td>Solo puntos chicos y bajos del sur y sudoeste.</td><td>Hacia cunetas destapadas que salgan a la laguna.</td><td>Solo si se logra conseguir o disponer de motobombas móviles: sirven para aliviar manzanas puntuales, no para vaciar el pueblo.</td></tr>
+    <tr><td><b>4 · Seguimiento del río</b></td><td>Río Bermejo y estación COREBE de General Mansilla.</td><td>Semana a semana durante la temporada de lluvias.</td><td>Si no hay una regla oficial en la barranca, poner una regla o marca fija para anotar día a día cuántos centímetros sube o baja (sirve para ver la tendencia a corto plazo y alertar si acelera), y cruzarlo con el dato de Mansilla (<a href="mailto:sih@corebe.org.ar">sih@corebe.org.ar</a>).</td></tr>
    </tbody>
   </table></div>
  </div>
 </section>
 
+<!-- Oculta por ahora (se reactiva cuando se sume carga de fotos vecinales):
 <section class="band" id="vecinos">
  <div class="wrap">
   <h2>Fotos vecinales en cada lluvia</h2>
@@ -329,25 +329,28 @@ table.obras td{vertical-align:top}
   </ol>
  </div>
 </section>
+-->
 
 <section class="band share" id="publicar">
  <div class="wrap">
   <h2>Texto para compartir con los vecinos</h2>
-  <div class="box" id="ptext">🌧️ Vecinos de Villa Escolar: plan preventivo para las próximas semanas y meses
+  <div class="box" id="ptext">🌧️ Vecinos de Villa Escolar: con lluvia fuerte, el problema es el agua que queda en el pueblo sin desagüe, más que el Bermejo. Lo que más se inunda es al sur de Av. Sarmiento y el tramo sur de Av. Corrientes.
 
-Cuando llueve fuerte, lo que nos complica es el agua de lluvia que no tiene por dónde salir, no el Bermejo. El pueblo está sobre una loma junto al río, y el agua baja hacia la Ruta 9 nueva (la asfaltada) y hacia el sur, camino a la laguna. Lo que más se inunda es el sur y el sudoeste del pueblo.
+Qué podemos preparar:
+1. Mantener limpios desagües, cunetas y salidas.
+2. Señalizar dónde se anega la Ruta 9 asfaltada y las calles bajas, y avisar a Vialidad.
+3. Si se llegan a conseguir motobombas, usarlas en puntos bajos del sur y sudoeste.
+4. Poner una regla o marca fija en la barranca para medir el Bermejo día a día.
 
-QUÉ PREPARAMOS ANTES DE LA PRÓXIMA LLUVIA GRANDE
-1. Limpiar y perfilar cunetas y salidas, empezando por la salida y después hacia adentro del pueblo.
-2. En cada paso bajo la Ruta 9 nueva: una estaca pintada de cada lado. Se abre solo si el agua está más alta de nuestro lado. Volver a mirar cada 3 o 4 horas.
-3. Motobombas solo para puntos chicos del sur y sudoeste.
-4. Regla pintada en la barranca, leída mañana y tarde.
-
-📸 AYUDANOS A JUNTAR PRUEBAS
-En cada lluvia, mandá foto, hora y esquina de donde se junta el agua.
-
-Propuesta vecinal preventiva · Villa Escolar, Formosa · Verano 2026–2027</div>
-  <button id="copy">Copiar texto</button> <span id="copied" aria-live="polite"></span>
+🗺️ Mapa y simulación: https://villa-escolar.netlify.app</div>
+  <div class="sharebtns">
+   <button id="share-native" hidden>Compartir</button>
+   <a class="sbtn" id="share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fvilla-escolar.netlify.app" target="_blank" rel="noopener">Facebook</a>
+   <a class="sbtn" id="share-wa" href="https://wa.me/?text=" target="_blank" rel="noopener">WhatsApp</a>
+   <button id="copy">Copiar texto</button>
+   <span id="copied" aria-live="polite"></span>
+  </div>
+  <p class="sharehint">Instagram no permite publicar un texto desde otra web: tocá <b>Compartir</b> desde el celular (si aparece Instagram) o <b>Copiar texto</b> y pegalo en tu publicación o historia.</p>
  </div>
 </section>
 
@@ -355,7 +358,7 @@ Propuesta vecinal preventiva · Villa Escolar, Formosa · Verano 2026–2027</di
  <div class="wrap">
   <h2>Fuentes verificadas</h2>
   <div class="grid">
-   <article><h3>Google Maps y OpenStreetMap</h3><p>De Google Maps: nombres de calles, las 4 instituciones en su posición real y la Ruta 9 nueva asfaltada. De <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>: trazado de calles, río y laguna. La EPES N° 20 figura en “Av. Sarmiento, ex Ruta N° 9” en el <a href="https://es.wheretheywent.org/argentina/formosa/epes-n-20-dr-nicolas-avellaneda/">padrón oficial de establecimientos educativos (2025)</a>: esa es la Ruta 9 vieja.</p></article>
+   <article><h3>Google Maps y OpenStreetMap</h3><p>De Google Maps: nombres de calles, las 4 instituciones en su posición real y la Ruta 9 nueva asfaltada. De <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>: trazado de calles, río y laguna. La EPES N° 20 figura en “Av. Sarmiento, ex Ruta N° 9” en el <a href="https://es.wheretheywent.org/argentina/formosa/epes-n-20-dr-nicolas-avellaneda/">padrón oficial de establecimientos educativos (2025)</a>.</p></article>
    <article><h3>Copernicus DEM 30 m + simulación propia</h3><p><a href="https://registry.opendata.aws/copernicus-dem/">Copernicus GLO-30</a>, corregido con <a href="https://esa-worldcover.org/">ESA WorldCover</a>. Simulación 2D con escenarios de 100 y 180 mm, pasos limpios o tapados y río +2,5 m. La grilla de 30 m no ve cunetas.</p></article>
    <article><h3>Servicio Meteorológico Nacional (SMN)</h3><p><a href="https://repositorio.smn.gob.ar/bitstream/handle/20.500.12160/3355/0066CL2026.pdf?isAllowed=y&seq=1">Pronóstico trimestral diciembre 2026 – febrero 2027</a>: lluvias superiores a la normal en Formosa. Alerta roja del 18–19/12/2026 para el Depto. Laishí, 100–180 mm, según <a href="https://www.cadena3.com/noticia/sociedad/alerta-roja-por-tormentas-en-chaco-corrientes-y-formosa-esperan-lluvias-de-hasta-180-milimetros_623045">Cadena 3 (18/12/2026)</a>; de ahí salen los 100 y 180 mm del emulador.</p></article>
    <article><h3>COREBE</h3><p><a href="https://corebe.org.ar/wp-content/uploads/2022/05/parte-hidrologico.pdf">Parte hidrológico del 17/12/2026</a>: estación General Mansilla, sobre el Bermejo, 4,36 m el 16/12 y “s/c” (sin comunicación) el 17/12; máximo registrado 7,55 m. Contacto: <a href="mailto:sih@corebe.org.ar">sih@corebe.org.ar</a>.</p></article>
@@ -363,6 +366,12 @@ Propuesta vecinal preventiva · Villa Escolar, Formosa · Verano 2026–2027</di
   </div>
  </div>
 </section>
+
+<section class="aviso" id="aviso" aria-label="Aviso y créditos"><div class="wrap"><div class="box">
+  <p><b>Aviso:</b> algunos datos y estimaciones de este sitio pueden no ser 100 % exactos y tener margen de error, porque surgen de datos satelitales, modelado y fuentes públicas.</p>
+  <p>Cualquier sugerencia o corrección es bienvenida.</p>
+  <p>Desarrollado por <b>Juan Martin Gimenez Yunis (AKA Ann0nip)</b>.</p>
+ </div></div></section>
 
 <footer><div class="wrap">Propuesta vecinal preventiva con datos públicos. No reemplaza a la Municipalidad, Defensa Civil, Vialidad Provincial ni a Recursos Hídricos de Formosa. Simulación propia: modelo 2D, grilla de 30 m. Datos al 19/12/2026.</div></footer>
 

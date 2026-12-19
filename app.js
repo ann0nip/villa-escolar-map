@@ -7,10 +7,10 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const fmt = (x, d = 0) => Number(x).toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
 
 const INST = [
-  { s: 'E', n: 'EPES N° 20 "Dr. Nicolás Avellaneda"', dir: 'Av. Domingo F. Sarmiento (Ruta 9 vieja)', ll: [-26.624111, -58.672449], sim: 'seca en el punto.' },
+  { s: 'E', n: 'EPES N° 20 "Dr. Nicolás Avellaneda"', dir: 'Av. Domingo F. Sarmiento', ll: [-26.624111, -58.672449], sim: 'seca en el punto.' },
   { s: 'H', n: 'Hospital de Villa Escolar', dir: 'Villa Escolar', ll: [-26.622498, -58.67043], sim: 'seca en el punto (5–30 cm en algunas calles cercanas).' },
   { s: 'M', n: 'Municipalidad de Villa Escolar', dir: 'Av. Ricardo Arruabarrena', ll: [-26.624097, -58.669724], sim: 'seca en el punto (5–30 cm en algunas calles cercanas).' },
-  { s: 'C', n: 'Comisaría de Villa Escolar', dir: 'Av. Sarmiento (Ruta 9 vieja)', ll: [-26.6216, -58.67071], sim: 'seca en el punto (5–30 cm en algunas calles cercanas).' }
+  { s: 'C', n: 'Comisaría de Villa Escolar', dir: 'Av. Sarmiento', ll: [-26.6216, -58.67071], sim: 'seca en el punto (5–30 cm en algunas calles cercanas).' }
 ];
 const LAGUNA = { ll: [-26.6311, -58.6769] };
 // Etiquetas corridas para que no tapen los marcadores (las instituciones del centro están a ~100 m entre sí)
@@ -23,7 +23,7 @@ const LABELS = [
 ];
 const RUTAS = [
   { ll: [-26.6196, -58.6676], n: 'Ruta 9 nueva (asfaltada)', c: 'rt9n', size: [150, 20], anchor: [-8, 10] },
-  { ll: [-26.6283, -58.6776], n: 'Ruta 9 vieja · Av. Sarmiento (ex Ruta 9)', c: 'rt9v', size: [230, 20], anchor: [20, 34] }
+  { ll: [-26.636133, -58.664027], n: 'Ruta 9 vieja · continuación de Luciano Leguizamón', c: 'rt9v', size: [230, 20], anchor: [20, 34] }
 ];
 const VISTA_PUEBLO = [[-26.6345, -58.6825], [-26.6155, -58.6565]];
 const VISTA_ZONA = [[-26.645, -58.690], [-26.605, -58.635]];
@@ -246,9 +246,9 @@ async function init() {
   for (const p of D.river) window.L.polyline(p, { color: '#38bdf8', weight: 2, opacity: .7, interactive: false, renderer: r0 }).addTo(map);
   const stL = window.L.layerGroup().addTo(map);
   for (const s of D.streets) { const l = window.L.polyline(s.p, { color: '#1f2933', weight: s.k === 'residential' ? 1.6 : 1.2, opacity: .75, renderer: r0 }); if (s.n) l.bindTooltip(esc(s.n), { sticky: true }); l.addTo(stL); }
-  // Ruta 9 vieja: Av. Sarmiento, "ex Ruta 9" según el padrón oficial de escuelas
+  // Ruta 9 vieja: continuación de Luciano Leguizamón al salir del pueblo hacia Mansilla, cerca del río
   if (D.ruta9_vieja) window.L.polyline(D.streets[D.ruta9_vieja.street_idx].p, { color: '#a16207', weight: 5, opacity: .9, dashArray: '10 6', renderer: r0 })
-    .bindTooltip('Ruta 9 vieja · Av. Sarmiento (ex Ruta 9)', { sticky: true }).addTo(stL);
+    .bindTooltip('Ruta 9 vieja · continuación de Luciano Leguizamón hacia Mansilla', { sticky: true }).addTo(stL);
   for (const p of D.road) window.L.polyline(p, { color: '#000', weight: 0, opacity: 0, renderer: r0 }).bindTooltip('Ruta 9 nueva (asfaltada)', { sticky: true }).addTo(stL);
   for (const b of D.buildings) window.L.polygon(b, { color: '#111', weight: .5, fillColor: '#fff', fillOpacity: .6, interactive: false, renderer: r0 }).addTo(map);
   window.L.polygon(D.town, { color: '#fff', weight: 1.5, dashArray: '4 4', fill: false, interactive: false }).addTo(map);
@@ -287,6 +287,23 @@ async function init() {
   const ro = new ResizeObserver(charts); for (const id of ['sides', 'culvchart', 'profile']) if ($(id)) ro.observe($(id));
   charts();
 }
-$('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('ptext').innerText); $('copied').textContent = 'Copiado.'; } catch { $('copied').textContent = 'No se pudo copiar: seleccioná el texto a mano.'; } });
+const shareText = () => $('ptext').innerText.trim();
+const SITE_URL = 'https://villa-escolar.netlify.app';
+async function copyShare(msg) {
+  try { await navigator.clipboard.writeText(shareText()); $('copied').textContent = msg || '¡Copiado!'; }
+  catch { const ta = document.createElement('textarea'); ta.value = shareText(); document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} ta.remove(); $('copied').textContent = ok ? (msg || '¡Copiado!') : 'No se pudo copiar: seleccioná el texto a mano.'; }
+  clearTimeout(copyShare.t); copyShare.t = setTimeout(() => { $('copied').textContent = ''; }, 3500);
+}
+$('copy').addEventListener('click', () => copyShare('¡Copiado!'));
+if ($('share-wa')) $('share-wa').href = 'https://wa.me/?text=' + encodeURIComponent(shareText());
+if ($('share-native')) {
+  if (navigator.share) {
+    $('share-native').hidden = false;
+    $('share-native').addEventListener('click', async () => {
+      try { await navigator.share({ title: 'Villa Escolar: dónde se junta el agua y cómo corre', text: shareText(), url: SITE_URL }); }
+      catch (e) { if (e && e.name !== 'AbortError') copyShare('No se pudo abrir el menú: texto copiado.'); }
+    });
+  } else $('share-native').hidden = true;
+}
 init().catch(e => { $('map').textContent = 'No se pudieron cargar los datos del mapa.'; console.error(e); });
 }
