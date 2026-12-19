@@ -5,9 +5,9 @@
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Villa Escolar: dónde se junta el agua y cómo corre</title>
-<meta name="description" content="Plan preventivo vecinal para Villa Escolar (Formosa), verano 2026–2027: dónde se junta el agua de lluvia, mapa y emulador interactivo, propuestas de obras y fuentes verificadas.">
+<meta name="description" content="Plan preventivo vecinal para Villa Escolar (Formosa), verano 2026–2027: dónde se junta el agua de lluvia, mapa y simulador interactivo, propuestas de obras y fuentes verificadas.">
 <meta property="og:title" content="Villa Escolar: dónde se junta el agua y cómo corre">
-<meta property="og:description" content="Plan preventivo vecinal para Villa Escolar (Formosa): dónde se junta el agua de lluvia, mapa y emulador interactivo.">
+<meta property="og:description" content="Plan preventivo vecinal para Villa Escolar (Formosa): dónde se junta el agua de lluvia, mapa y simulador interactivo.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://villa-escolar.netlify.app">
 <meta property="og:locale" content="es_AR">
@@ -27,9 +27,9 @@ button{font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:1000;background:#0b252b;color:#dbe9e6;border-bottom:1px solid #1f454c}
+.nav{position:sticky;top:0;z-index:1100;background:#0b252b;color:#dbe9e6;border-bottom:1px solid #1f454c}
 .nav .wrap{display:flex;align-items:center;gap:18px;min-height:52px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
-.nav b{color:#fff;font-family:Archivo,system-ui,sans-serif;white-space:nowrap}
+.nav b{flex:none;color:#fff;font-family:Archivo,system-ui,sans-serif;white-space:nowrap}
 .nav ul{display:flex;gap:4px 14px;list-style:none;margin:0;padding:0;flex-wrap:wrap;font-size:15px}
 .nav a{text-decoration:none;color:#cfe2de}.nav a:hover{color:#fff;text-decoration:underline}
 
@@ -50,23 +50,41 @@ button{font:inherit;cursor:pointer}
 .mapband h2{color:#fff}
 .mapband .lead{color:#cfe2de;margin-bottom:16px}
 .mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}
-@media(max-width:760px){html{scroll-padding-top:150px}}
 @media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
 #map{height:min(72vh,640px);min-height:420px;border-radius:10px;background:#0b2227}
+.mapcol{display:flex;flex-direction:column;gap:10px}
 .ctl{background:var(--deep2);border-radius:10px;padding:12px 14px;font-size:15px}
 .ctl h4{margin:12px 0 6px;font:600 13px/1.2 "Source Sans 3",sans-serif;color:#9fbfb9;text-transform:uppercase;letter-spacing:.04em}
 .ctl h4:first-child{margin-top:0}
+.ctl .grp h4:first-child{margin-top:14px}
+.nav li{flex:none}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{background:#0e2f36;color:#dbe9e6;border:1px solid #2d5a62;border-radius:8px;padding:8px 10px;min-height:40px;font-size:15px}
 .seg button[aria-pressed=true]{background:#e6f5c8;color:#0e2f36;border-color:#e6f5c8;font-weight:700}
 .seg button:disabled{opacity:.35;cursor:not-allowed}
-.chk{display:flex;align-items:center;gap:8px;margin:6px 0}.chk input{width:20px;height:20px}
+.chk{display:flex;align-items:center;gap:8px;margin:6px 0}.chk input{flex:none;width:20px;height:20px}
 .leg{display:flex;flex-direction:column;gap:3px;font-size:14px}
 .leg span{display:flex;align-items:center;gap:8px}.leg i{width:22px;height:12px;border-radius:2px;display:inline-block;flex:none}
-.timebar{display:flex;align-items:center;gap:8px;margin-top:6px}
-.timebar input{flex:1}.timebar output{min-width:5.5em;font-variant-numeric:tabular-nums}
+#timewrap{background:var(--deep2);border-radius:10px;padding:10px 14px 8px;border:2px solid #fde68a}
+.timehead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-weight:700;color:#fff}
+.timehead output{font:800 22px/1.1 Archivo,system-ui,sans-serif;color:#fde68a;font-variant-numeric:tabular-nums}
+.timebar{display:flex;align-items:center;gap:10px;margin-top:6px}
+.timebar input{flex:1;accent-color:#fde68a;height:32px}
+.playbtn{flex:none;width:48px;height:44px;border-radius:10px;border:0;background:#fde68a;color:#0e2f36;font-size:18px;font-weight:800}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:#b7cfca;padding:0 0 0 58px}
+.explain{background:#0e2f36;border-left:4px solid #fde68a;border-radius:8px;padding:10px 12px;margin-bottom:4px}
+.explain h3{font-size:17px;color:#fff;margin:0 0 4px}
+.explain p{margin:0;font-size:15px;line-height:1.45;color:#dbe9e6}
+.adv{margin-top:14px;border-top:1px solid #2d5a62;padding-top:6px}
+.adv summary{cursor:pointer;font-weight:700;color:#dbe9e6;min-height:44px;display:flex;align-items:center;gap:6px}
+.adv[open] summary{margin-bottom:4px}
+.adv summary::-webkit-details-marker{display:none}
+.adv summary::before{content:"▸";display:inline-block;width:1em;transition:transform .15s}
+.adv[open] summary::before{transform:rotate(90deg)}
+.stathead{margin:18px 0 0;font-size:15px;color:#b7cfca}
+[hidden]{display:none!important}
 .note{font-size:14px;color:#b7cfca;margin-top:10px}
-.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:14px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:8px}
 .stat div{border-top:1px solid #2d5a62;padding-top:8px}
 .stat b{display:block;font:800 30px/1.1 Archivo,sans-serif;color:#fff}
 .stat small{color:#b7cfca;font-size:14px}
@@ -179,9 +197,39 @@ footer{padding:22px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
 .claves ul{margin:0;padding-left:1.15em}.claves li{margin:.35em 0}
 .inst4{margin:10px 0 0;font-size:16px;line-height:1.9}
 .nw{white-space:nowrap}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-.presets button{background:#0e2f36;color:#eaf3f1;border:2px solid #3b6b73;border-radius:999px;padding:9px 16px;font-weight:700;min-height:42px}
+.presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.presets button{background:#0e2f36;color:#eaf3f1;border:2px solid #3b6b73;border-radius:12px;padding:10px 14px;font-weight:700;min-height:56px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:2px;line-height:1.2}
+.presets button small{font-weight:400;font-size:14px;color:#b7cfca}
+.presets button:hover{border-color:#fde68a}
 .presets button[aria-pressed=true]{background:#fde68a;color:#0e2f36;border-color:#fde68a}
+.presets button[aria-pressed=true] small{color:#4a3d0a}
+.nav li:empty{display:none}
+@media(max-width:760px){
+ html{scroll-padding-top:60px}
+ body{font-size:16px}
+ .wrap{padding:0 16px}
+ .hide-sm{display:none}
+ .nav .wrap{flex-wrap:nowrap;gap:14px;min-height:48px}
+ .nav ul{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding:6px 0}
+ .nav ul::-webkit-scrollbar{display:none}
+ .hero{padding:26px 0 20px}
+ .hero .lede{font-size:19px;padding:12px 14px}
+ .band{padding:34px 0}
+ .mapband{padding:28px 0 20px}
+ .presets{gap:6px}
+ .presets button{padding:8px 10px;font-size:14px;min-height:52px}
+ .presets button small{display:none}
+ #map{height:58vh;min-height:340px}
+ .ticks{padding-left:0}
+ .stat{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stat b{font-size:24px}
+ .lead{font-size:17px}
+ table.obras thead{display:none}
+ table.obras,table.obras tbody,table.obras tr,table.obras td{display:block;width:100%}
+ table.obras tr{background:var(--card);border-radius:10px;padding:10px 14px;margin-bottom:12px}
+ table.obras td{border:0;padding:5px 0}
+ table.obras td[data-label]::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+}
 .lbl.rt9n span,.lbl.rt9v span{display:inline-block;padding:1px 6px;border-radius:5px;font-size:12px;text-shadow:none}
 .lbl.rt9n span{background:#111;color:#fff;border:1px solid #fff}
 .lbl.rt9v span{background:#fef3c7;color:#78350f;border:1px dashed #a16207}
@@ -193,10 +241,10 @@ table.obras td{vertical-align:top}
 <body>
 
 <nav class="nav" aria-label="Secciones"><div class="wrap">
- <b>Villa Escolar · Plan preventivo</b>
+ <b>Villa Escolar<span class="hide-sm"> · Plan preventivo</span></b>
  <ul>
   <li><a href="#claves">3 claves</a></li>
-  <li><a href="#mapa">Mapa y emulador</a></li>
+  <li><a href="#mapa">Mapa y simulador</a></li>
   <li><a href="#obras">Qué hacer</a></li>
   <li><!-- <a href="#vecinos">Fotos vecinales</a> --></li>
   <li><a href="#fuentes">Fuentes</a></li>
@@ -219,14 +267,14 @@ table.obras td{vertical-align:top}
     <h2>Zonas más inundables</h2>
     <ul>
      <li><b>Sur y sudoeste del pueblo</b>, hacia la laguna: al sur de Av. Sarmiento y en el tramo sur de Av. Corrientes (con 180 mm de lluvia, la simulación da hasta 58–65 cm de altura de agua acumulada en la calle).</li>
-     <li><b>Ruta 9 asfaltada, camino a Mansilla</b>: con 180 mm de lluvia, más del 40 % de esa zona pasa los 30 cm de agua (las zonas posibles de inundarse están marcadas con puntos en el mapa).</li>
+     <li><b>Ruta 9 asfaltada, camino a Mansilla</b>: con 180 mm de lluvia, más del 40 % de esa zona pasa los 30 cm de agua (las zonas que se inundan se ven en azul en el mapa).</li>
     </ul>
    </article>
    <article>
     <span class="num">2</span>
     <h2>Cómo corre el agua</h2>
     <ul>
-     <li>El pueblo está sobre una <strong>loma natural</strong>, entre el Bermejo (a ~1 km al oeste del centro) y la Ruta 9 asfaltada (al noreste). La parte más alta está del lado del río; desde ahí el terreno baja sobre todo hacia el <strong>sur y el sudeste</strong>, hacia la laguna, y casi no baja hacia la ruta.</li>
+     <li>El pueblo está sobre una <strong>loma natural</strong>, entre el Bermejo (a poco más de 1 km al oeste del centro) y la Ruta 9 asfaltada (al noreste). La parte más alta está del lado del río; desde ahí el terreno baja sobre todo hacia el <strong>sur y el sudoeste</strong> (la laguna) y, en menor medida, hacia la ruta.</li>
      <li>Una parte va hacia la <b>Ruta 9 nueva (asfaltada)</b>, que bordea el pueblo por el noreste y sale por sus pasos.</li>
      <li>Otra parte va hacia el <b>sur, a la laguna</b>.</li>
      <li>La <b>Ruta 9 vieja</b> es la continuación de <b>Luciano Leguizamón</b> cuando sale del pueblo hacia Mansilla, y bordea o sigue cerca del río. No es la <b>Ruta 9 asfaltada</b>.</li>
@@ -237,9 +285,9 @@ table.obras td{vertical-align:top}
     <h2>El Bermejo no es el problema principal</h2>
     <ul>
      <li>El pueblo está más alto que el río, sobre su loma de orilla.</li>
-     <li>Según el terreno del satélite, el río tendría que subir unos <b>4 m</b> sobre su nivel de entonces para tocar las calles más bajas.</li>
-     <li>En el emulador, con el río <b>2,5 m más alto</b>, la parte del pueblo con más de 10 cm <b>no cambia: 19 %</b>.</li>
-     <li>Hoy el problema principal es la lluvia sin salida, pero no se puede descartar que una crecida extrema del Bermejo combinada con el río Paraguay alto supere esos 4 m (efecto remanso). Al río se lo vigila aparte.</li>
+     <li>Según el terreno del satélite, el río tendría que subir unos <b>4 m</b> sobre el nivel que tenía en la imagen satelital para tocar las calles más bajas.</li>
+     <li>En el simulador, con el río <b>2,5 m más alto</b>, la parte del pueblo con más de 10 cm <b>no cambia: 19 %</b>.</li>
+     <li>Hoy el problema principal es la lluvia sin salida, pero no se puede descartar que una crecida extrema del Bermejo combinada con el río Paraguay alto supere esos 4 m: con el Paraguay alto, el Bermejo desagota más lento y se frena (efecto remanso). Al río se lo vigila aparte.</li>
     </ul>
    </article>
   </div>
@@ -248,42 +296,62 @@ table.obras td{vertical-align:top}
 
 <section class="mapband" id="mapa">
  <div class="wrap">
-  <h2>Mapa y emulador</h2>
-  <p class="lead">Probá los 3 puntos: cambiá la lluvia, tapá los pasos bajo la ruta o subí el río 2,5 m. En “Hasta dónde llega el río” se ve cuánto tendría que subir. Tocá una institución o un paso para ver el detalle.</p>
-  <div class="presets" id="presets" role="group" aria-label="Escenarios rápidos">
-   <button data-p="zonas" aria-pressed="true">1 · Zonas inundables</button>
-   <button data-p="flujo">2 · Cómo corre el agua</button>
-   <button data-p="rio">3 · ¿Y si sube el Bermejo?</button>
+  <h2>Mapa y simulador</h2>
+  <p class="lead">Elegí una de las 3 vistas: cada una muestra solo lo que hace falta. Tocá una letra violeta (institución) o un círculo de color (paso de agua bajo la ruta) para ver el detalle.</p>
+  <div class="presets" id="presets" role="group" aria-label="Qué querés ver">
+   <button data-p="zonas" aria-pressed="true"><span>1 · Zonas inundables</span><small>Dónde se junta el agua</small></button>
+   <button data-p="flujo" aria-pressed="false"><span>2 · Cómo corre el agua</span><small>Hora por hora</small></button>
+   <button data-p="rio" aria-pressed="false"><span>3 · ¿Y si sube el Bermejo?</span><small>Crecida del río</small></button>
   </div>
   <div class="mapgrid">
-   <div id="map" role="application" aria-label="Mapa de simulación de anegamiento"></div>
-   <div class="ctl">
-    <h4>Qué ver</h4>
-    <div class="seg" id="c-layer">
-     <button data-v="hmax" aria-pressed="true">Agua máxima</button>
-     <button data-v="tfirst">Qué se moja primero</button>
-     <button data-v="anim">Hora a hora</button>
-     <button data-v="rio">Hasta dónde llega el río</button>
-     <button data-v="none">Solo terreno</button>
-    </div>
-    <h4>Lluvia total en 24 h</h4>
-    <div class="seg" id="c-rain"><button data-v="100">100 mm</button><button data-v="180" aria-pressed="true">180 mm</button></div>
-    <h4>Pasos de agua bajo la Ruta 9 nueva</h4>
-    <div class="seg" id="c-culv"><button data-v="on" aria-pressed="true">Limpios</button><button data-v="off">Tapados</button></div>
-    <h4>Río Bermejo</h4>
-    <div class="seg" id="c-riv"><button data-v="norm" aria-pressed="true">Como en el satélite</button><button data-v="high">+2,5 m</button></div>
-    <h4>Terreno usado</h4>
-    <div class="seg" id="c-ter"><button data-v="dtm" aria-pressed="true">Corregido</button><button data-v="dsm">Satélite crudo</button></div>
+   <div class="mapcol">
+    <div id="map" role="application" aria-label="Mapa de simulación de anegamiento"></div>
     <div id="timewrap" hidden>
-     <h4>Hora desde que empieza a llover</h4>
-     <div class="timebar"><button id="play" class="seg" style="all:unset;cursor:pointer;border:1px solid #2d5a62;border-radius:8px;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center" aria-label="Reproducir">▶</button><input type="range" id="tslider" min="1" max="16" value="8" aria-label="Hora"><output id="tout">24 h</output></div>
+     <div class="timehead"><span>Hora desde que empieza a llover</span><output id="tout" aria-live="off">18 h</output></div>
+     <div class="timebar"><button id="play" type="button" class="playbtn" aria-label="Reproducir">▶</button><input type="range" id="tslider" min="1" max="16" value="6" aria-label="Hora desde que empieza a llover"></div>
+     <div class="ticks" aria-hidden="true"><span>3 h</span><span>24 h · para de llover</span><span>48 h</span></div>
+    </div>
+   </div>
+   <div class="ctl">
+    <div class="explain" aria-live="polite"><h3 id="ex-title"></h3><p id="ex-text"></p></div>
+    <div class="grp" data-modes="zonas">
+     <h4>Qué mostrar</h4>
+     <div class="seg" id="c-view"><button data-v="hmax" aria-pressed="true">Cuánta agua se junta</button><button data-v="tfirst" aria-pressed="false">Qué se moja primero</button></div>
+    </div>
+    <div class="grp" data-modes="rio">
+     <h4>Qué mostrar</h4>
+     <div class="seg" id="c-rview"><button data-v="rio" aria-pressed="true">Hasta dónde llega el río</button><button data-v="high" aria-pressed="false">Lluvia con el río 2,5 m más alto</button></div>
+    </div>
+    <div class="grp" data-modes="zonas flujo">
+     <h4>Lluvia total en 24 h</h4>
+     <div class="seg" id="c-rain"><button data-v="100" aria-pressed="false">100 mm</button><button data-v="180" aria-pressed="true">180 mm</button></div>
+    </div>
+    <div class="grp" data-modes="zonas rio">
+     <h4>Pasos de agua bajo la Ruta 9 nueva</h4>
+     <div class="seg" id="c-culv"><button data-v="on" aria-pressed="true">Limpios</button><button data-v="off" aria-pressed="false">Tapados</button></div>
     </div>
     <h4>Referencias</h4>
     <div class="leg" id="legend"></div>
-    <label class="chk"><input type="checkbox" id="k-arrows" checked> Flechas: hacia dónde corre el agua</label>
-    <label class="chk"><input type="checkbox" id="k-road" checked> Ruta pintada según de qué lado está más alta el agua</label>
-    <label class="chk"><input type="checkbox" id="k-culv" checked> Pasos de agua probables (tocá uno)</label>
     <p class="note" id="scn-note"></p>
+    <details class="adv">
+     <summary>Opciones avanzadas</summary>
+     <h4>Capa del mapa</h4>
+     <div class="seg" id="c-layer">
+      <button data-v="hmax" aria-pressed="true">Agua máxima</button>
+      <button data-v="tfirst" aria-pressed="false">Qué se moja primero</button>
+      <button data-v="anim" aria-pressed="false">Hora a hora</button>
+      <button data-v="rio" aria-pressed="false">Hasta dónde llega el río</button>
+      <button data-v="none" aria-pressed="false">Solo terreno</button>
+     </div>
+     <h4>Río Bermejo</h4>
+     <div class="seg" id="c-riv"><button data-v="norm" aria-pressed="true">Como en el satélite</button><button data-v="high" aria-pressed="false">+2,5 m</button></div>
+     <h4>Terreno usado</h4>
+     <div class="seg" id="c-ter"><button data-v="dtm" aria-pressed="true">Corregido</button><button data-v="dsm" aria-pressed="false">Satélite crudo</button></div>
+     <h4>Qué dibujar encima</h4>
+     <label class="chk"><input type="checkbox" id="k-arrows" checked> Flechas: hacia dónde corre el agua</label>
+     <label class="chk"><input type="checkbox" id="k-road" checked> Ruta pintada según de qué lado está más alta el agua</label>
+     <label class="chk"><input type="checkbox" id="k-culv" checked> Pasos de agua probables (tocá uno)</label>
+    </details>
    </div>
   </div>
   <div class="maplegend" aria-label="Referencias del mapa">
@@ -296,6 +364,7 @@ table.obras td{vertical-align:top}
    <span><i class="r9v"></i> Ruta 9 vieja (continuación de Luciano Leguizamón)</span>
    <span><i class="town"></i> Borde del pueblo</span>
   </div>
+  <p class="stathead" id="stathead"></p>
   <div class="stat" id="stats"></div>
   <p class="note">Simulación propia sobre terreno satelital de 30 m (Copernicus GLO-30) y calles de OpenStreetMap, con nombres e instituciones corregidos según Google Maps. No ve cunetas ni caños: antes de una obra, medir en el terreno.</p>
  </div>
@@ -304,14 +373,14 @@ table.obras td{vertical-align:top}
 
 <section class="band" id="obras">
  <div class="wrap">
-  <h2>Qué hacer: dónde, en qué dirección y cómo</h2>
+  <h2>Qué hacer: dónde, cuándo y cómo</h2>
   <div class="scroll"><table class="obras">
-   <thead><tr><th>Eje</th><th>Dónde</th><th>En qué dirección</th><th>Cómo</th></tr></thead>
+   <thead><tr><th>Eje</th><th>Dónde</th><th>Dirección o momento</th><th>Cómo</th></tr></thead>
       <tbody>
-    <tr><td><b>1 · Cunetas y salidas</b></td><td>Sur y sudoeste del pueblo, hacia la laguna, y desagües hacia la Ruta 9 asfaltada.</td><td>Desde la salida (el punto más bajo) hacia adentro del pueblo.</td><td>Limpiar y perfilar con máquina o pala, con pendiente continua hacia la salida.</td></tr>
-    <tr><td><b>2 · Ruta 9 asfaltada y calles bajas</b></td><td>Tramos bajos de la Ruta 9 asfaltada camino a Mansilla y esquinas bajas del sur y sudoeste.</td><td>Preventivo y durante lluvias fuertes.</td><td>Señalizar y avisar dónde se acumula agua (el pueblo no tiene compuertas ni puede intervenir la ruta provincial, pero sí advertir para evitar cortes sorpresivos o vehículos encajados y elevar el reclamo a Vialidad).</td></tr>
-    <tr><td><b>3 · Motobombas (si se consiguen)</b></td><td>Solo puntos chicos y bajos del sur y sudoeste.</td><td>Hacia cunetas destapadas que salgan a la laguna.</td><td>Solo si se logra conseguir o disponer de motobombas móviles: sirven para aliviar manzanas puntuales, no para vaciar el pueblo.</td></tr>
-    <tr><td><b>4 · Seguimiento del río</b></td><td>Río Bermejo y estación COREBE de General Mansilla.</td><td>Semana a semana durante la temporada de lluvias.</td><td>Si no hay una regla oficial en la barranca, poner una regla o marca fija para anotar día a día cuántos centímetros sube o baja (sirve para ver la tendencia a corto plazo y alertar si acelera), y cruzarlo con el dato de Mansilla (<a href="mailto:sih@corebe.org.ar">sih@corebe.org.ar</a>).</td></tr>
+    <tr><td><b>1 · Cunetas y salidas</b></td><td data-label="Dónde">Sur y sudoeste del pueblo, hacia la laguna, y desagües hacia la Ruta 9 asfaltada.</td><td data-label="Dirección o momento">Desde la salida (el punto más bajo) hacia adentro del pueblo.</td><td data-label="Cómo">Limpiar y perfilar con máquina o pala, con pendiente continua hacia la salida.</td></tr>
+    <tr><td><b>2 · Ruta 9 asfaltada y calles bajas</b></td><td data-label="Dónde">Tramos bajos de la Ruta 9 asfaltada camino a Mansilla y esquinas bajas del sur y sudoeste.</td><td data-label="Dirección o momento">Preventivo y durante lluvias fuertes.</td><td data-label="Cómo">Señalizar y avisar dónde se acumula agua (el pueblo no tiene compuertas ni puede intervenir la ruta provincial, pero sí advertir para evitar cortes sorpresivos o vehículos encajados y elevar el reclamo a Vialidad).</td></tr>
+    <tr><td><b>3 · Motobombas (si se consiguen)</b></td><td data-label="Dónde">Solo puntos chicos y bajos del sur y sudoeste.</td><td data-label="Dirección o momento">Hacia cunetas destapadas que salgan a la laguna.</td><td data-label="Cómo">Solo si se logra conseguir o disponer de motobombas móviles: sirven para aliviar manzanas puntuales, no para vaciar el pueblo.</td></tr>
+    <tr><td><b>4 · Seguimiento del río</b></td><td data-label="Dónde">Río Bermejo y estación COREBE de General Mansilla.</td><td data-label="Dirección o momento">Todos los días durante la temporada de lluvias; cruzar con el dato de Mansilla cada semana.</td><td data-label="Cómo">Si no hay una regla oficial en la barranca, poner una regla o marca fija para anotar día a día cuántos centímetros sube o baja (sirve para ver la tendencia a corto plazo y alertar si acelera), y cruzarlo con el dato de Mansilla (<a href="mailto:sih@corebe.org.ar">sih@corebe.org.ar</a>).</td></tr>
    </tbody>
   </table></div>
  </div>
@@ -334,7 +403,7 @@ table.obras td{vertical-align:top}
 <section class="band share" id="publicar">
  <div class="wrap">
   <h2>Texto para compartir con los vecinos</h2>
-  <div class="box" id="ptext">🌧️ Vecinos de Villa Escolar: con lluvia fuerte, el problema es el agua que queda en el pueblo sin desagüe, más que el Bermejo. Lo que más se inunda es al sur de Av. Sarmiento y el tramo sur de Av. Corrientes.
+  <div class="box" id="ptext">🌧️ Vecinos de Villa Escolar: con lluvia fuerte, el problema es el agua que queda en el pueblo sin desagüe, más que el Bermejo. La zona que más se inunda está al sur de Av. Sarmiento y el tramo sur de Av. Corrientes.
 
 Qué podemos preparar:
 1. Mantener limpios desagües, cunetas y salidas.
@@ -358,10 +427,10 @@ Qué podemos preparar:
  <div class="wrap">
   <h2>Fuentes verificadas</h2>
   <div class="grid">
-   <article><h3>Google Maps y OpenStreetMap</h3><p>De Google Maps: nombres de calles, las 4 instituciones en su posición real y la Ruta 9 nueva asfaltada. De <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>: trazado de calles, río y laguna. La EPES N° 20 figura en “Av. Sarmiento, ex Ruta N° 9” en el <a href="https://es.wheretheywent.org/argentina/formosa/epes-n-20-dr-nicolas-avellaneda/">padrón oficial de establecimientos educativos (2025)</a>.</p></article>
+   <article><h3>Google Maps y OpenStreetMap</h3><p>De Google Maps: nombres de calles, las 4 instituciones en su posición real y la Ruta 9 nueva asfaltada. De <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>: trazado de calles, río y laguna. El <a href="https://es.wheretheywent.org/argentina/formosa/epes-n-20-dr-nicolas-avellaneda/">padrón oficial de establecimientos educativos (2025)</a> ubica a la EPES N° 20 sobre Av. Sarmiento y la anota como “ex Ruta N° 9”; esa referencia es del padrón y no coincide con el mapa: Av. Sarmiento no fue la Ruta 9. La Ruta 9 vieja es la continuación de Luciano Leguizamón hacia Mansilla.</p></article>
    <article><h3>Copernicus DEM 30 m + simulación propia</h3><p><a href="https://registry.opendata.aws/copernicus-dem/">Copernicus GLO-30</a>, corregido con <a href="https://esa-worldcover.org/">ESA WorldCover</a>. Simulación 2D con escenarios de 100 y 180 mm, pasos limpios o tapados y río +2,5 m. La grilla de 30 m no ve cunetas.</p></article>
-   <article><h3>Servicio Meteorológico Nacional (SMN)</h3><p><a href="https://repositorio.smn.gob.ar/bitstream/handle/20.500.12160/3355/0066CL2026.pdf?isAllowed=y&seq=1">Pronóstico trimestral diciembre 2026 – febrero 2027</a>: lluvias superiores a la normal en Formosa. Alerta roja del 18–19/12/2026 para el Depto. Laishí, 100–180 mm, según <a href="https://www.cadena3.com/noticia/sociedad/alerta-roja-por-tormentas-en-chaco-corrientes-y-formosa-esperan-lluvias-de-hasta-180-milimetros_623045">Cadena 3 (18/12/2026)</a>; de ahí salen los 100 y 180 mm del emulador.</p></article>
-   <article><h3>COREBE</h3><p><a href="https://corebe.org.ar/wp-content/uploads/2022/05/parte-hidrologico.pdf">Parte hidrológico del 17/12/2026</a>: estación General Mansilla, sobre el Bermejo, 4,36 m el 16/12 y “s/c” (sin comunicación) el 17/12; máximo registrado 7,55 m. Contacto: <a href="mailto:sih@corebe.org.ar">sih@corebe.org.ar</a>.</p></article>
+   <article><h3>Servicio Meteorológico Nacional (SMN)</h3><p><a href="https://repositorio.smn.gob.ar/bitstream/handle/20.500.12160/3355/0066CL2026.pdf?isAllowed=y&seq=1">Pronóstico trimestral diciembre 2026 – febrero 2027</a>: lluvias superiores a la normal en Formosa. Alerta roja del 18–19/12/2026 para el Depto. Laishí, 100–180 mm, según <a href="https://www.cadena3.com/noticia/sociedad/alerta-roja-por-tormentas-en-chaco-corrientes-y-formosa-esperan-lluvias-de-hasta-180-milimetros_623045">Cadena 3 (18/12/2026)</a>; de ahí salen los 100 y 180 mm del simulador.</p></article>
+   <article><h3>COREBE</h3><p><a href="https://corebe.org.ar/wp-content/uploads/2022/05/parte-hidrologico.pdf">Parte hidrológico del 17/12/2026</a> (el enlace muestra siempre el último parte publicado, así que hoy puede mostrar otra fecha): estación General Mansilla, sobre el Bermejo, 4,36 m el 16/12 y “s/c” (sin comunicación) el 17/12; máximo registrado 7,55 m. Contacto: <a href="mailto:sih@corebe.org.ar">sih@corebe.org.ar</a>.</p></article>
    <article><h3>Instituto Nacional del Agua (INA)</h3><p><a href="https://alerta.ina.gob.ar/ina/06-INFORMES/diario/pdf/reporte_diario_2026-12-18.pdf">Reporte diario del 18/12/2026</a>: Puerto Formosa, sobre el río Paraguay, 8,20 m en ascenso (alerta 7,80 m, evacuación 8,30 m).</p></article>
   </div>
  </div>
