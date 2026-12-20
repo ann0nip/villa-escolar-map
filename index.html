@@ -95,12 +95,24 @@ button{font:inherit;cursor:pointer}
 .lbl.il span{display:inline-block;color:#fff;font-size:12px;background:rgba(46,16,101,.85);border:1px solid rgba(255,255,255,.75);border-radius:5px;padding:0 5px;text-shadow:none;line-height:18px}
 .lbl.il,.lbl.lag{margin:0!important}
 @media(max-width:760px){.inst span{width:18px;height:18px;font-size:11px;border-width:1.5px;transform:translate(2px,2px)}}
+/* Celular: separa un poco los círculos C (Comisaría) y H (Hospital), que se pisan; sus coordenadas no cambian */
+@media(max-width:599px){.inst.inst-C span{transform:translate(1px,0)}.inst.inst-H span{transform:translate(5px,7px)}
+/* Celular: sube la etiqueta "Ruta 9 vieja" para que la barra de créditos no la tape */
+.lbl.rt9v span{transform:translateY(-18px)}}
+/* Celular angosto (menos de 380 px): corre la etiqueta "Ruta 9 vieja" hacia adentro para que no se corte a la derecha */
+@media(max-width:379px){.lbl.rt9v span{transform:translate(-20px,-18px)}}
+/* Pueblo / Toda la zona / Resetear en la misma franja que el zoom (+ −), a su derecha */
+.leaflet-top.leaflet-left{display:flex;flex-direction:row;align-items:flex-start}
+.leaflet-left .leaflet-control{float:none;clear:none}
+.vista-ctl{margin-top:10px!important;margin-left:6px!important}
 .vista-ctl{display:flex;margin-top:6px!important}
 .vista-ctl button{all:unset;cursor:pointer;background:#fff;color:#13201f;font:600 13px/30px "Source Sans 3",system-ui,sans-serif;padding:0 9px;border-bottom:1px solid #ccc}
 .vista-ctl button+button{border-left:1px solid #ccc}
 .vista-ctl button:hover{background:#f4f4f4}
 .inst{background:none;border:0}
 .inst span{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#6d28d9;color:#fff;border:2px solid #fff;font:800 13px/1 Archivo,system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+/* Celular: círculos de instituciones un poco más chicos (la regla base de arriba pisaba el tamaño de la media query) */
+@media(max-width:599px){.inst span{width:16px;height:16px;font-size:10px;border-width:1.5px}}
 .maplegend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px;color:#dbe9e6}
 .maplegend span{display:inline-flex;align-items:center;gap:7px}
 .maplegend i.dot{width:24px;height:24px;border-radius:50%;background:#6d28d9;color:#fff;border:2px solid #fff;display:inline-flex;align-items:center;justify-content:center;font:800 12px Archivo,sans-serif;font-style:normal}

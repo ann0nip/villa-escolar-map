@@ -243,7 +243,7 @@ async function init() {
   window.L.circleMarker(LAGUNA.ll, { radius: 11, color: '#38bdf8', weight: 2, fillColor: '#7dd3fc', fillOpacity: .55 }).bindTooltip('Laguna al sur (referencia natural)').addTo(map);
   // Solo las 4 instituciones confirmadas en Google Maps
   for (const p of INST) {
-    window.L.marker(p.ll, { icon: window.L.divIcon({ className: 'inst', html: `<span>${p.s}</span>`, iconSize: [22, 22], iconAnchor: [11, 11] }), title: p.n, keyboard: true })
+    window.L.marker(p.ll, { icon: window.L.divIcon({ className: 'inst inst-' + p.s, html: `<span>${p.s}</span>`, iconSize: [22, 22], iconAnchor: [11, 11] }), title: p.n, keyboard: true })
       .bindTooltip(`<b>${esc(p.s)} · ${esc(p.n)}</b>`, { direction: 'top', offset: [0, -12] })
       .bindPopup(`<b>${esc(p.s)} · ${esc(p.n)}</b><br>${esc(p.dir)}<br><small>Simulación 180 mm: ${esc(p.sim)}</small>`)
       .addTo(map);
