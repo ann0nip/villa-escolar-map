@@ -140,9 +140,9 @@ function stats() {
   const p = z['pueblo'], c = z['corredor SE'];
   if (S.layer === 'rio') {
     const zn = D.zones['dtm_180_on_norm'], zh = D.zones['dtm_180_on_high'];
-    $('stathead').textContent = 'En números: el río frente a la lluvia de 180 mm';
+    $('stathead').textContent = 'En números: el río frente a la lluvia (180 mm, desaguaderos limpios)';
     $('stats').innerHTML = [
-      [S.culv === 'off' ? '+5 m' : '+4 m', S.culv === 'off' ? 'tendría que subir el Bermejo, con desaguaderos tapados, para llegar a buena parte del pueblo (desde el nivel del mapa satelital)' : 'como mínimo tendría que subir el Bermejo para tocar las calles más bajas (desde el nivel del mapa satelital)'],
+      [S.culv === 'off' ? 'más de 5 m' : 'más de 4 m', S.culv === 'off' ? 'tendría que subir el Bermejo, con desaguaderos tapados, para llegar a buena parte del pueblo (desde el nivel del mapa satelital)' : 'tendría que subir el Bermejo para tocar las calles más bajas (desde el nivel del mapa satelital)'],
       [`${fmt(zn.pueblo.frac10 * 100)} %`, 'del pueblo pasa los 10 cm con el río al nivel del mapa satelital'],
       [`${fmt(zh.pueblo.frac10 * 100)} %`, 'del pueblo pasa los 10 cm con el río 2,5 m más alto: no cambia']
     ].map(([b, t]) => `<div><b>${b}</b><small>${t}</small></div>`).join('');
@@ -195,7 +195,10 @@ async function init() {
   // Arranca centrado en el pueblo (con la laguna al sur) para que las 4 instituciones se distingan; con "−" se ve toda la zona.
   map.fitBounds(VISTA_PUEBLO);
   // En celular, medio nivel más de zoom para que no se pisen la C (Comisaría) y la H (Hospital)
-  if (window.innerWidth < 600) map.setView([-26.6255, -58.6715], map.getZoom() + 0.5, { animate: false });
+  if (window.innerWidth < 600) {
+    map.setView([-26.6255, -58.6715], map.getZoom() + 0.5, { animate: false });
+    map.panBy([0, -32], { animate: false }); // baja el mapa para que los botones no tapen la etiqueta "Villa Escolar"
+  }
   initView = { c: map.getCenter(), z: map.getZoom() };
   const VistaCtl = window.L.Control.extend({ options: { position: 'topleft' }, onAdd() {
     const box = window.L.DomUtil.create('div', 'leaflet-bar vista-ctl');
