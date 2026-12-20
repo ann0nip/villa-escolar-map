@@ -182,7 +182,9 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .src .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:16px}
 .src article{background:var(--card);border-radius:10px;padding:14px 16px}
 .src article h3{font-size:18px}
-.src article p{margin:.3em 0;font-size:16px}
+.src article p{margin:.3em 0;font-size:16px;line-height:1.7}
+.src .leer{margin:.3em 0;padding-left:1.1em;font-size:16px}.src .leer li{margin:.3em 0}
+.show-sm{display:none}
 .src a{color:var(--blue)}
 footer{padding:22px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 
@@ -209,8 +211,9 @@ footer{padding:22px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid
  body{font-size:16px}
  .wrap{padding:0 16px}
  .hide-sm{display:none}
- .nav .wrap{flex-wrap:nowrap;gap:14px;min-height:48px}
- .nav ul{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding:6px 0}
+ .nav .wrap{flex-wrap:wrap;gap:0;min-height:48px;padding-top:8px;padding-bottom:2px}
+ .nav ul{flex:1 0 100%;justify-content:space-between;gap:4px 10px;white-space:nowrap;padding:4px 0 8px}
+ .show-sm{display:inline}
  .nav ul::-webkit-scrollbar{display:none}
  .hero{padding:26px 0 20px}
  .hero .lede{font-size:19px;padding:12px 14px}
@@ -261,6 +264,15 @@ table.obras td{vertical-align:top}
  .mapcol .stat small{font-size:13px}
 }
 @media(max-width:340px){.mapcol .stat{grid-template-columns:minmax(0,1fr)}}
+/* celular: explicación y controles pegados al mapa; referencias y números después */
+@media(max-width:900px){
+ .mapcol{display:contents}
+ .mapgrid #map{order:1}.mapgrid #timewrap{order:2}.mapgrid .ctl{order:3}.mapgrid .maplegend{order:4}.mapgrid .statbox{order:5}
+}
+@media(max-width:760px){
+ .leaflet-touch .leaflet-bar a{width:40px;height:40px;line-height:40px;font-size:20px}
+ .vista-ctl button{line-height:40px!important}
+}
 </style>
 <!-- PostHog: visitas de Villa Escolar (mismo proyecto que Ann0nip.com; filtrar por host villa-escolar.netlify.app). Solo cuenta en el sitio publicado. -->
 <script>
@@ -286,9 +298,9 @@ table.obras td{vertical-align:top}
 
 <header class="hero" id="inicio">
  <div class="wrap">
-  <div class="eyebrow">Villa Escolar, Depto. Laishí, Formosa · Simulación ante lluvias fuertes (100 a 180 mm en 24 h)</div>
+  <div class="eyebrow">Villa Escolar, Depto. Laishí, Formosa · Simulación ante lluvias fuertes (100 a 180 milímetros en 24 horas)</div>
   <h1>Lo más preocupante es la acumulación de agua en la zona urbana, y no tanto la crecida del Bermejo</h1>
-  <p class="lede"><svg class="lede-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 19v1"/><path d="M8 14v1"/><path d="M16 19v1"/><path d="M16 14v1"/><path d="M12 21v1"/><path d="M12 16v1"/></svg><span>Plan para las próximas semanas y meses. El problema principal es <b>la lluvia que queda atrapada en el pueblo, sin desagües</b>.</span></p>
+  <p class="lede"><svg class="lede-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 19v1"/><path d="M8 14v1"/><path d="M16 19v1"/><path d="M16 14v1"/><path d="M12 21v1"/><path d="M12 16v1"/></svg><span>Qué hacer antes y durante las lluvias fuertes. El problema principal es <b>la lluvia que queda atrapada en el pueblo, sin desagües</b>.</span></p>
  </div>
 </header>
 
@@ -300,7 +312,7 @@ table.obras td{vertical-align:top}
     <h2>Zonas más inundables</h2>
     <ul>
      <li><b>Sur y sudoeste del pueblo</b>, hacia la laguna: al sur de Av. Sarmiento y en el tramo sur de Av. Corrientes (con 180 mm de lluvia, la simulación da hasta 58–65 cm de altura de agua acumulada en la calle).</li>
-     <li><b>Ruta 9 asfaltada, camino a Mansilla</b>: con 180 mm de lluvia, más del 40 % de esa zona pasa los 30 cm de agua (las zonas que se inundan se ven en azul en el mapa).</li>
+     <li><b>La franja entre la Ruta 9 asfaltada y el río, camino a Mansilla</b>: con 180 mm de lluvia, más del 40 % de esa franja pasa los 30 cm de agua (las zonas que se inundan se ven en azul en el mapa).</li>
     </ul>
    </article>
    <article>
@@ -317,9 +329,9 @@ table.obras td{vertical-align:top}
     <h2>El Bermejo no es el problema principal</h2>
     <ul>
      <li>El pueblo está más alto que el río, sobre su loma de orilla.</li>
-     <li>Según el terreno del satélite, el río tendría que subir unos <b>4 m</b> sobre el nivel que tenía en la imagen satelital para tocar las calles más bajas.</li>
+     <li>Según el mapa satelital, el río tendría que subir <b>más de 4 m</b> sobre el nivel que figura en ese mapa (no es una medición de un día concreto) para tocar las calles más bajas. Con los desaguaderos tapados, en buena parte del pueblo hacen falta más de 5 m.</li>
      <li>En el simulador, con el río <b>2,5 m más alto</b>, la parte del pueblo con más de 10 cm <b>no cambia: 19 %</b>.</li>
-     <li>Hoy el problema principal es la lluvia sin salida, pero no se puede descartar que una crecida extrema del Bermejo combinada con el río Paraguay alto supere esos 4 m: con el Paraguay alto, el Bermejo desagota más lento y se frena (efecto remanso).</li>
+     <li>Si el Paraguay está alto, el Bermejo desagota más lento (efecto remanso). No hay estudios públicos que digan cuánto afecta eso a Villa Escolar, así que una crecida grande no se puede descartar: seguí los avisos oficiales.</li>
     </ul>
    </article>
   </div>
@@ -333,7 +345,7 @@ table.obras td{vertical-align:top}
   <div class="presets" id="presets" role="group" aria-label="Qué querés ver">
    <button data-p="zonas" aria-pressed="true"><span>1 · Zonas inundables</span><small>Dónde se junta el agua</small></button>
    <button data-p="flujo" aria-pressed="false"><span>2 · Cómo corre el agua</span><small>Hora por hora</small></button>
-   <button data-p="rio" aria-pressed="false"><span>3 · ¿Y si sube el Bermejo?</span><small>Crecida del río</small></button>
+   <button data-p="rio" aria-pressed="false"><span>3 · ¿Y si sube <span class="hide-sm">el Bermejo</span><span class="show-sm">el río</span>?</span><small>Crecida del río</small></button>
   </div>
   <div class="mapgrid">
    <div class="mapcol">
@@ -391,7 +403,7 @@ table.obras td{vertical-align:top}
       <button data-v="none" aria-pressed="false">Solo terreno</button>
      </div>
      <h4>Río Bermejo</h4>
-     <div class="seg" id="c-riv"><button data-v="norm" aria-pressed="true">Como en el satélite</button><button data-v="high" aria-pressed="false">+2,5 m</button></div>
+     <div class="seg" id="c-riv"><button data-v="norm" aria-pressed="true">Nivel del mapa satelital</button><button data-v="high" aria-pressed="false">+2,5 m</button></div>
      <h4>Terreno usado</h4>
      <div class="seg" id="c-ter"><button data-v="dtm" aria-pressed="true">Corregido</button><button data-v="dsm" aria-pressed="false">Satélite crudo</button></div>
      <h4>Qué dibujar encima</h4>
@@ -456,13 +468,14 @@ Compartamos esta información, realizada con una simulación satelital, para que
 
 <section class="band src" id="fuentes">
  <div class="wrap">
-  <h2>Fuentes verificadas</h2>
+  <h2>Fuentes</h2>
   <div class="grid">
    <article><h3>Google Maps y OpenStreetMap</h3><p>De Google Maps: nombres de calles, las 4 instituciones en su posición real y la Ruta 9 asfaltada. De <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>: trazado de calles, río y laguna.</p></article>
    <article><h3>Copernicus DEM 30 m + simulación propia</h3><p><a href="https://registry.opendata.aws/copernicus-dem/">Copernicus GLO-30</a>, corregido con <a href="https://esa-worldcover.org/">ESA WorldCover</a>. Simulación 2D con escenarios de 100 y 180 mm, desaguaderos limpios o tapados y río +2,5 m. La grilla de 30 m no ve cunetas.</p></article>
-   <article><h3>Servicio Meteorológico Nacional (SMN)</h3><p><a href="https://repositorio.smn.gob.ar/bitstream/handle/20.500.12160/3355/0066CL2026.pdf?isAllowed=y&seq=1">Pronóstico trimestral diciembre 2026 – febrero 2027</a>: lluvias superiores a la normal en Formosa. Alerta roja del 18–19/12/2026 para el Depto. Laishí, 100–180 mm, según <a href="https://www.cadena3.com/noticia/sociedad/alerta-roja-por-tormentas-en-chaco-corrientes-y-formosa-esperan-lluvias-de-hasta-180-milimetros_623045">Cadena 3 (18/12/2026)</a>; de ahí salen los 100 y 180 mm del simulador.</p></article>
-   <article><h3>COREBE</h3><p><a href="https://corebe.org.ar/wp-content/uploads/2022/05/parte-hidrologico.pdf">Parte hidrológico del 17/12/2026</a> (el enlace muestra siempre el último parte publicado, así que hoy puede mostrar otra fecha): estación General Mansilla, sobre el Bermejo, 4,36 m el 16/12 y “s/c” (sin comunicación) el 17/12; máximo registrado 7,55 m. Contacto: <a href="mailto:sih@corebe.org.ar">sih@corebe.org.ar</a>.</p></article>
-   <article><h3>Instituto Nacional del Agua (INA)</h3><p><a href="https://alerta.ina.gob.ar/ina/06-INFORMES/diario/pdf/reporte_diario_2026-12-18.pdf">Reporte diario del 18/12/2026</a>: Puerto Formosa, sobre el río Paraguay, 8,20 m en ascenso (alerta 7,80 m, evacuación 8,30 m).</p></article>
+   <article><h3>Servicio Meteorológico Nacional (SMN)</h3><p><a href="https://repositorio.smn.gob.ar/bitstream/handle/20.500.12160/3355/0066CL2026.pdf?isAllowed=y&seq=1">Pronóstico trimestral diciembre 2026 – febrero 2027</a>: lluvias superiores a la normal en Formosa. Alerta roja del 18–19/12/2026 para el Depto. Laishí, 100–180 mm (ver <a href="https://www.smn.gob.ar/alertas">alertas vigentes del SMN</a>), según <a href="https://www.cadena3.com/noticia/sociedad/alerta-roja-por-tormentas-en-chaco-corrientes-y-formosa-esperan-lluvias-de-hasta-180-milimetros_623045">Cadena 3 (18/12/2026)</a>; de ahí salen los 100 y 180 mm del simulador.</p></article>
+   <article><h3>COREBE</h3><p><a href="https://corebe.org.ar/wp-content/uploads/2022/05/parte-hidrologico.pdf">Parte hidrológico del 17/12/2026</a> (el enlace muestra siempre el último parte publicado, así que hoy puede mostrar otra fecha): estación General Mansilla, sobre el Bermejo, 4,36 m el 16/12 y “s/c” (sin comunicación) el 17/12; máximo registrado 7,55 m. Es la lectura de la regla de ese puerto, no cuánto subió el río; COREBE aclara que sus datos son provisorios. Contacto: <a href="mailto:sih@corebe.org.ar">sih@corebe.org.ar</a>.</p></article>
+   <article><h3>Instituto Nacional del Agua (INA)</h3><p><a href="https://alerta.ina.gob.ar/ina/06-INFORMES/diario/pdf/reporte_diario_2026-12-18.pdf">Reporte diario del 18/12/2026</a>: Puerto Formosa, sobre el río Paraguay, 8,20 m en ascenso (alerta 7,80 m, evacuación 8,30 m). Según los <a href="https://www.hidraulica.gob.ar/nivhidr.php">niveles hidrométricos</a> del 19/12/2026: Puerto Formosa 8,56 m y la estación “Bermejo” 7,31 m (evacuación 7,00 m). Ojo: esa estación “Bermejo” está en Puerto Bermejo y mide el <b>río Paraguay</b>, no el Bermejo.</p></article>
+   <article><h3>Cómo leer las alturas del río</h3><ul class="leer"><li>Los metros del mapa del río se miden desde el nivel del río que figura en el mapa satelital, no desde la escala de ningún puerto.</li><li>La altura que informan COREBE o el INA es la lectura de una regla fija en cada puerto: no dice cuánto subió el río respecto de lo normal y no se puede comparar con los metros del mapa.</li><li>Los centímetros de las zonas inundables son agua de lluvia en la calle, no el río.</li></ul></article>
   </div>
  </div>
 </section>
