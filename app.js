@@ -36,7 +36,7 @@ const LEG = {
   none: []
 };
 LEG.anim = LEG.hmax;
-const LEGT = { hmax: 'Agua máxima en 48 h', anim: 'Agua en la hora elegida', tfirst: 'Cuándo pasa los 10 cm', rio: 'Cuánto tiene que subir el río para llegar (sobre el nivel del satélite)', none: 'Terreno: verde bajo · marrón alto' };
+const LEGT = { hmax: 'Agua máxima en 48 h', anim: 'Agua en la hora elegida', tfirst: 'Cuándo pasa los 10 cm', rio: 'Cuánto tiene que subir el río para llegar (sobre el nivel del río en el mapa satelital)', none: 'Terreno: verde bajo · marrón alto' };
 
 function run() {
   if (S.ter === 'dsm') return `dsm_${S.rain}_on_norm`;
@@ -62,8 +62,8 @@ function explain() {
   if (lay === 'none') return ['Solo el terreno', 'Verde = zonas bajas, marrón = zonas altas. Sirve para ver por qué el agua se junta donde se junta.'];
   if (lay === 'anim') return ['Cómo corre el agua, hora por hora', `Llueven ${mm} durante las primeras 24 h y después para. Mirá cómo el agua se va juntando en los bajos y cuál queda estancada al final. Las flechas marcan hacia dónde corre.`];
   if (lay === 'tfirst') return ['Qué se moja primero', `Con ${mm}, cada color indica a qué hora ese lugar pasa los 10 cm de agua: rojo en las primeras horas, amarillo claro recién al final.`];
-  if (lay === 'rio') return ['¿Hasta dónde llegaría el Bermejo?', 'Cada color dice cuántos metros tendría que subir el río para que el agua llegue a ese lugar. Las calles más bajas del pueblo recién se alcanzan con unos 4 m más.'];
-  if (S.mode === 'rio' && S.riv === 'high') return ['Lluvia con el río 2,5 m más alto', `Misma lluvia de ${mm}, pero con el Bermejo 2,5 m más alto todo el tiempo. Dentro del pueblo casi no cambia: el problema sigue siendo la lluvia que no tiene salida.`];
+  if (lay === 'rio') return ['¿Hasta dónde llegaría el Bermejo?', 'Cada color dice cuántos metros tendría que subir el río para que el agua llegue a ese lugar. ' + (S.culv === 'off' ? 'Con los desaguaderos tapados, en buena parte del pueblo hacen falta más de 5 m.' : 'Las calles más bajas del pueblo recién se alcanzan con más de 4 m.') + ' Se mide desde el nivel del río en el mapa satelital, no desde la escala de un puerto.'];
+  if (S.mode === 'rio' && S.riv === 'high') return ['Lluvia con el río 2,5 m más alto', `Misma lluvia de ${mm}, pero con el Bermejo 2,5 m más alto todo el tiempo. La parte del pueblo con más de 10 cm no cambia: el problema sigue siendo la lluvia que no tiene salida.`];
   return ['Dónde se junta el agua', `Altura máxima que alcanza el agua con ${mm} de lluvia: cuanto más oscuro el azul, más agua. Probá cambiar la lluvia o tapar los desaguaderos bajo la ruta.`];
 }
 function draw() {
@@ -84,7 +84,7 @@ function draw() {
   const n = [];
   if (S.ter === 'dsm') n.push('Satélite crudo: techos y árboles cuentan como "terreno". Comparalo con el corregido para ver cuánto cambia.');
   if (lay === 'rio') n.push(S.culv === 'off' ? 'Desaguaderos tapados: la ruta funciona como un dique y frena al río.' : 'Desaguaderos limpios: el río puede dar la vuelta por los campos y pasar bajo la ruta.');
-  if (S.riv === 'high' && lay !== 'rio') n.push('Río 2,5 m más alto que en la imagen satelital durante todo el evento: escenario ilustrativo.');
+  if (S.riv === 'high' && lay !== 'rio') n.push('Río 2,5 m más alto que el nivel del mapa satelital durante todo el evento: escenario ilustrativo, no es la escala de ningún puerto.');
   if (S.culv === 'off' && lay !== 'rio') n.push('Desaguaderos tapados: la Ruta 9 funciona como un dique.');
   $('scn-note').textContent = n.join(' ');
 }
@@ -140,11 +140,11 @@ function stats() {
   const p = z['pueblo'], c = z['corredor SE'];
   if (S.layer === 'rio') {
     const zn = D.zones['dtm_180_on_norm'], zh = D.zones['dtm_180_on_high'];
-    $('stathead').textContent = 'En números: el río frente a la lluvia (180 mm, desaguaderos limpios)';
+    $('stathead').textContent = 'En números: el río frente a la lluvia de 180 mm';
     $('stats').innerHTML = [
-      ['~4 m', 'tendría que subir el Bermejo sobre el nivel de la imagen satelital para tocar las calles más bajas'],
-      [`${fmt(zn.pueblo.frac10 * 100)} %`, 'del pueblo pasa los 10 cm con el río como en la imagen satelital'],
-      [`${fmt(zh.pueblo.frac10 * 100)} %`, 'del pueblo pasa los 10 cm con el río 2,5 m más alto: casi no cambia']
+      [S.culv === 'off' ? '+5 m' : '+4 m', S.culv === 'off' ? 'tendría que subir el Bermejo, con desaguaderos tapados, para llegar a buena parte del pueblo (desde el nivel del mapa satelital)' : 'como mínimo tendría que subir el Bermejo para tocar las calles más bajas (desde el nivel del mapa satelital)'],
+      [`${fmt(zn.pueblo.frac10 * 100)} %`, 'del pueblo pasa los 10 cm con el río al nivel del mapa satelital'],
+      [`${fmt(zh.pueblo.frac10 * 100)} %`, 'del pueblo pasa los 10 cm con el río 2,5 m más alto: no cambia']
     ].map(([b, t]) => `<div><b>${b}</b><small>${t}</small></div>`).join('');
     return;
   }
@@ -153,7 +153,7 @@ function stats() {
   $('stats').innerHTML = [
     [`${fmt(p.frac10 * 100)} %`, 'del pueblo pasa los 10 cm en algún momento'],
     [`${fmt(p.end_frac10 * 100)} %`, 'del pueblo sigue con más de 10 cm a las 48 h: son bajos sin salida'],
-    [`${fmt(c.frac30 * 100)} %`, 'de la franja entre la Ruta 9 y el río, hacia Mansilla, pasa los 30 cm'],
+    [`${fmt(c.frac30 * 100)} %`, 'de la franja entre la Ruta 9 asfaltada y el río, camino a Mansilla, pasa los 30 cm'],
     [`${fmt(c.vol / 1000)} mil m³`, 'de agua juntada en esa franja en el peor momento']
   ].map(([b, t]) => `<div><b>${b}</b><small>${t}</small></div>`).join('');
 }
@@ -194,6 +194,8 @@ async function init() {
   map.attributionControl.setPrefix(false).addAttribution('Terreno: Copernicus GLO-30 · Calles: © OpenStreetMap · Simulación propia');
   // Arranca centrado en el pueblo (con la laguna al sur) para que las 4 instituciones se distingan; con "−" se ve toda la zona.
   map.fitBounds(VISTA_PUEBLO);
+  // En celular, medio nivel más de zoom para que no se pisen la C (Comisaría) y la H (Hospital)
+  if (window.innerWidth < 600) map.setView([-26.6255, -58.6715], map.getZoom() + 0.5, { animate: false });
   initView = { c: map.getCenter(), z: map.getZoom() };
   const VistaCtl = window.L.Control.extend({ options: { position: 'topleft' }, onAdd() {
     const box = window.L.DomUtil.create('div', 'leaflet-bar vista-ctl');
@@ -224,7 +226,8 @@ async function init() {
   const labL = window.L.layerGroup();
   for (const p of LABELS) window.L.marker(p.ll, { icon: window.L.divIcon({ className: 'lbl' + (p.c ? ' ' + p.c : ''), html: p.c === 'lag' ? p.n : '<span>' + p.n + '</span>', iconSize: p.size, iconAnchor: p.anchor }), interactive: false }).addTo(labL);
   // Con poco zoom los nombres se pisan entre sí: se muestran recién al acercar (las letras E/H/M/C quedan siempre).
-  const syncLabels = () => { if (map.getZoom() >= 14.5) { if (!map.hasLayer(labL)) labL.addTo(map); } else if (map.hasLayer(labL)) map.removeLayer(labL); };
+  const labelZoom = window.innerWidth < 600 ? 15.5 : 14.5; // en celular los nombres largos se pisan: aparecen recién con más zoom
+  const syncLabels = () => { if (map.getZoom() >= labelZoom) { if (!map.hasLayer(labL)) labL.addTo(map); } else if (map.hasLayer(labL)) map.removeLayer(labL); };
   map.on('zoomend', syncLabels); syncLabels();
   const syncVillage = () => { for (const el of document.querySelectorAll('#map .lbl.vl')) el.style.display = map.getZoom() >= 14.5 ? 'none' : ''; };
   map.on('zoomend', syncVillage); syncVillage();
