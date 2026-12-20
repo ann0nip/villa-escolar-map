@@ -248,6 +248,38 @@ async function init() {
       .bindPopup(`<b>${esc(p.s)} · ${esc(p.n)}</b><br>${esc(p.dir)}<br><small>Simulación 180 mm: ${esc(p.sim)}</small>`)
       .addTo(map);
   }
+  // C (Comisaría) y H (Hospital): con poco zoom (vista "Toda la zona") los círculos se pisan.
+  // Se separan solo visualmente, corriendo el círculo dibujado; la posición real del marcador no cambia.
+  const sepInst = {};
+  for (const el of document.querySelectorAll('#map .inst')) sepInst[el.textContent.trim()] = el;
+  const separateCH = () => {
+    if (!sepInst.C || !sepInst.H) return;
+    const mob = window.innerWidth < 600;
+    const size = mob ? 16 : 22, need = size + 1.5;
+    const base = mob ? { E: [2, 2], M: [2, 2], C: [1, 0], H: [5, 7] } : { E: [0, 0], M: [0, 0], C: [0, 0], H: [0, 0] };
+    const keys = ['E', 'H', 'M', 'C'], P = {}, off = {};
+    for (const p of INST) { const q = map.latLngToContainerPoint(p.ll); P[p.s] = [q.x, q.y]; }
+    for (const k of keys) off[k] = base[k].slice();
+    for (let it = 0; it < 200; it++) {
+      let moved = false;
+      for (let i = 0; i < keys.length; i++) for (let j = i + 1; j < keys.length; j++) {
+        const a = keys[i], b = keys[j];
+        let dx = P[b][0] + off[b][0] - P[a][0] - off[a][0], dy = P[b][1] + off[b][1] - P[a][1] - off[a][1], dd = Math.hypot(dx, dy);
+        if (dd >= need - 0.01) continue;
+        if (dd < 1e-6) { dx = 0; dy = -1; dd = 1; }
+        const ma = a === 'C' || a === 'H', mb = b === 'C' || b === 'H';
+        if (!ma && !mb) continue;
+        const push = need - dd, fa = ma && mb ? push / 2 : (ma ? push : 0), fb = ma && mb ? push / 2 : (mb ? push : 0);
+        const ux = dx / dd, uy = dy / dd;
+        off[a][0] -= ux * fa; off[a][1] -= uy * fa; off[b][0] += ux * fb; off[b][1] += uy * fb;
+        moved = true;
+      }
+      if (!moved) break;
+    }
+    for (const k of ['C', 'H']) { const sp = sepInst[k].querySelector('span'); if (sp) sp.style.transform = 'translate(' + off[k][0].toFixed(1) + 'px, ' + off[k][1].toFixed(1) + 'px)'; }
+  };
+  map.on('zoomend resize', separateCH);
+  separateCH();
   bindSeg('c-layer', 'layer'); bindSeg('c-view', 'layer'); bindSeg('c-rain', 'rain'); bindSeg('c-culv', 'culv'); bindSeg('c-riv', 'riv'); bindSeg('c-ter', 'ter');
   $('c-rview').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
