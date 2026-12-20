@@ -202,6 +202,7 @@ async function init() {
       window.L.DomEvent.disableClickPropagation(box);
       btn.addEventListener('click', () => map.fitBounds(bnd));
     }
+    const rb = window.L.DomUtil.create('button', 'reset-ctl', box); rb.type = 'button'; rb.id = 'reset-map'; rb.textContent = '↺ Resetear'; rb.title = 'Volver a la vista y los controles iniciales'; rb.setAttribute('aria-label', 'Resetear mapa');
     return box;
   } });
   map.addControl(new VistaCtl());
@@ -271,6 +272,7 @@ async function copyShare(msg) {
   clearTimeout(copyShare.t); copyShare.t = setTimeout(() => { $('copied').textContent = ''; }, 3500);
 }
 $('copy').addEventListener('click', () => copyShare('¡Copiado!'));
+if ($('share-fb')) $('share-fb').addEventListener('click', () => copyShare('Texto copiado: pegalo en Facebook antes de publicar.'));
 if ($('share-wa')) $('share-wa').href = 'https://wa.me/?text=' + encodeURIComponent(shareText());
 if ($('share-native')) {
   if (navigator.share) {

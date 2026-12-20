@@ -30,7 +30,7 @@ button{font:inherit;cursor:pointer}
 .nav{position:sticky;top:0;z-index:1100;background:#0b252b;color:#dbe9e6;border-bottom:1px solid #1f454c}
 .nav .wrap{display:flex;align-items:center;gap:18px;min-height:52px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
 .nav b{flex:none;color:#fff;font-family:Archivo,system-ui,sans-serif;white-space:nowrap}
-.nav ul{display:flex;gap:4px 14px;list-style:none;margin:0;padding:0;flex-wrap:wrap;font-size:15px}
+.nav ul{display:flex;gap:4px 14px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap;font-size:15px}
 .nav a{text-decoration:none;color:#cfe2de}.nav a:hover{color:#fff;text-decoration:underline}
 
 /* hero */
@@ -241,12 +241,40 @@ table.obras td{vertical-align:top}
 .resetbtn:hover{border-color:#fde68a;color:#fde68a}
 .mapcol .maplegend{margin-top:0;gap:6px 14px;font-size:14px}
 @media(max-width:760px){.presetbar{margin:-4px 0 10px}.resetbtn{min-height:42px;font-size:14px}.mapcol .maplegend{gap:6px 12px;font-size:13.5px}.mapcol .maplegend i.dot{width:21px;height:21px;font-size:11px}}
+/* v2 layout */
+.presets{margin-bottom:12px}
+.vista-ctl button.reset-ctl{font-weight:700}
+.mapcol .maplegend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 12px;background:#123840;border:1px solid #2d5a62;border-radius:10px;padding:10px 14px;font-size:14px;margin-top:0}
+.mapcol .maplegend span{min-width:0}
+.statbox{display:flex;flex-direction:column;flex:1 1 auto}
+.mapcol .stathead{margin:2px 0 0;font-size:14px}
+.mapcol .stat{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px;margin-top:8px;flex:1 1 auto}
+.mapcol .stat div{background:#123840;border:1px solid #2d5a62;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center}
+.mapcol .stat b{font-size:30px}
+.mapcol .stat small{display:block;margin-top:4px;line-height:1.35}
+#mapa .mapgrid+p.note{margin-top:12px}
+@media(max-width:900px){.statbox{flex:none}}
+@media(max-width:760px){
+ .mapcol .maplegend{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;padding:9px 12px;font-size:13.5px}
+ .mapcol .stat div{padding:10px 12px}
+ .mapcol .stat b{font-size:24px}
+ .mapcol .stat small{font-size:13px}
+}
+@media(max-width:340px){.mapcol .stat{grid-template-columns:minmax(0,1fr)}}
 </style>
+<!-- PostHog: visitas de Villa Escolar (mismo proyecto que Ann0nip.com; filtrar por host villa-escolar.netlify.app). Solo cuenta en el sitio publicado. -->
+<script>
+(function(){
+  if (location.hostname !== 'villa-escolar.netlify.app') return;
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties unsetPersonProperties group resetGroup identifyGroup setGroupPropertiesForFlags resetPersonProperties setPersonPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted capture setPersonPropertiesForFlags resetPersonPropertiesForFlags clear_opt_in_out has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing opt_in_capturing opt_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init('phc_qr9Ha2fMny3DVuNeXDV8EWKQhivhv9LD2kdz5b9Z25hG',{api_host:'https://eu.i.posthog.com',defaults:'2025-05-24',disable_session_recording:true});
+})();
+</script>
 </head>
 <body>
 
 <nav class="nav" aria-label="Secciones"><div class="wrap">
- <b>Villa Escolar<span class="hide-sm"> · Plan preventivo</span></b>
+ <b>Villa Escolar<span class="hide-sm"> · Plan preventivo en caso de lluvias intensas</span></b>
  <ul>
   <li><a href="#claves">3 claves</a></li>
   <li><a href="#mapa">Mapa y simulador</a></li>
@@ -258,7 +286,7 @@ table.obras td{vertical-align:top}
 
 <header class="hero" id="inicio">
  <div class="wrap">
-  <div class="eyebrow">Villa Escolar, Depto. Laishí, Formosa · Plan preventivo · Verano 2026–2027</div>
+  <div class="eyebrow">Villa Escolar, Depto. Laishí, Formosa · Simulación ante lluvias fuertes (100 a 180 mm en 24 h)</div>
   <h1>Lo más preocupante es la acumulación de agua en la zona urbana, y no tanto la crecida del Bermejo</h1>
   <p class="lede"><svg class="lede-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 19v1"/><path d="M8 14v1"/><path d="M16 19v1"/><path d="M16 14v1"/><path d="M12 21v1"/><path d="M12 16v1"/></svg><span>Plan para las próximas semanas y meses. El problema principal es <b>la lluvia que queda atrapada en el pueblo, sin desagües</b>.</span></p>
  </div>
@@ -307,7 +335,6 @@ table.obras td{vertical-align:top}
    <button data-p="flujo" aria-pressed="false"><span>2 · Cómo corre el agua</span><small>Hora por hora</small></button>
    <button data-p="rio" aria-pressed="false"><span>3 · ¿Y si sube el Bermejo?</span><small>Crecida del río</small></button>
   </div>
-  <div class="presetbar"><button type="button" id="reset-map" class="resetbtn" title="Volver a la vista y los controles iniciales">↺ Resetear mapa</button></div>
   <div class="mapgrid">
    <div class="mapcol">
     <div id="map" role="application" aria-label="Mapa de simulación de anegamiento"></div>
@@ -326,6 +353,10 @@ table.obras td{vertical-align:top}
     <span><i class="r9n"></i> Ruta 9 asfaltada</span>
     <span><i class="r9v"></i> Ruta 9 vieja</span>
     <span><i class="town"></i> Borde del pueblo</span>
+   </div>
+   <div class="statbox">
+    <p class="stathead" id="stathead"></p>
+    <div class="stat" id="stats"></div>
    </div>
    </div>
    <div class="ctl">
@@ -370,8 +401,6 @@ table.obras td{vertical-align:top}
     </details>
    </div>
   </div>
-  <p class="stathead" id="stathead"></p>
-  <div class="stat" id="stats"></div>
   <p class="note">Simulación propia sobre terreno satelital de 30 m (Copernicus GLO-30) y calles de OpenStreetMap, con nombres e instituciones corregidos según Google Maps. No ve cunetas ni caños: antes de una obra, medir en el terreno.</p>
  </div>
 </section>
@@ -411,11 +440,7 @@ table.obras td{vertical-align:top}
   <h2>Texto para compartir con los vecinos</h2>
   <div class="box" id="ptext">🌧️ Vecinos de Villa Escolar: con lluvia fuerte, el problema es el agua que queda en el pueblo sin desagüe, más que el Bermejo. La zona que más se inunda está al sur de Av. Sarmiento y el tramo sur de Av. Corrientes.
 
-Qué podemos preparar:
-1. Mantener limpios desagües, cunetas y salidas.
-2. Señalizar dónde se anega la Ruta 9 asfaltada y las calles bajas, y avisar a Vialidad.
-3. Si se llegan a conseguir motobombas, usarlas en puntos bajos del sur y sudoeste.
-4. Poner una regla o marca fija en la barranca para medir el Bermejo día a día.
+Compartamos esta información, realizada con una simulación satelital, para que estos datos les lleguen a las autoridades correspondientes. Este trabajo se ofrece de forma gratuita, para que pueda usarse y se tomen las medidas necesarias por la seguridad de nuestra comunidad.
 
 🗺️ Mapa y simulación: https://villa-escolar.netlify.app</div>
   <div class="sharebtns">
@@ -425,7 +450,7 @@ Qué podemos preparar:
    <button id="copy">Copiar texto</button>
    <span id="copied" aria-live="polite"></span>
   </div>
-  <p class="sharehint">Instagram no permite publicar un texto desde otra web: tocá <b>Compartir</b> desde el celular (si aparece Instagram) o <b>Copiar texto</b> y pegalo en tu publicación o historia.</p>
+  <p class="sharehint">Facebook e Instagram no permiten que otra web les cargue el texto: al tocar <b>Facebook</b> el texto se copia solo, así que pegalo ahí antes de publicar. Para Instagram, tocá <b>Compartir</b> desde el celular (si aparece Instagram) o <b>Copiar texto</b> y pegalo en tu publicación o historia.</p>
  </div>
 </section>
 
