@@ -62,7 +62,7 @@ function explain() {
   if (lay === 'none') return ['Solo el terreno', 'Verde = zonas bajas, marrón = zonas altas. Sirve para ver por qué el agua se junta donde se junta.'];
   if (lay === 'anim') return ['Cómo corre el agua, hora por hora', `Llueven ${mm} durante las primeras 24 h y después para. Mirá cómo el agua se va juntando en los bajos y cuál queda estancada al final. Las flechas marcan hacia dónde corre.`];
   if (lay === 'tfirst') return ['Qué se moja primero', `Con ${mm}, cada color indica a qué hora ese lugar pasa los 10 cm de agua: rojo en las primeras horas, amarillo claro recién al final.`];
-  if (lay === 'rio') return ['¿Hasta dónde llegaría el Bermejo?', 'Cada color dice cuántos metros tendría que subir el río para que el agua llegue a ese lugar. ' + (S.culv === 'off' ? 'Con los desaguaderos tapados, en buena parte del pueblo hacen falta más de 5 m.' : 'Las calles más bajas del pueblo recién se alcanzan con más de 4 m.') + ' Se mide desde el nivel del río en el mapa satelital, no desde la escala de un puerto.'];
+  if (lay === 'rio') return ['¿Hasta dónde llegaría el Bermejo?', 'Los colores no son agua: cada color dice cuántos metros tendría que subir el río para que el agua llegue a ese lugar. ' + (S.culv === 'off' ? 'Con los desaguaderos tapados, en buena parte del pueblo hacen falta más de 5 m.' : 'Las calles más bajas del pueblo recién se alcanzan con más de 4 m.') + ' Se mide desde el nivel del río en el mapa satelital, no desde la escala de un puerto.'];
   if (S.mode === 'rio' && S.riv === 'high') return ['Lluvia con el río 2,5 m más alto', `Misma lluvia de ${mm}, pero con el Bermejo 2,5 m más alto todo el tiempo. La parte del pueblo con más de 10 cm no cambia: el problema sigue siendo la lluvia que no tiene salida.`];
   return ['Dónde se junta el agua', `Altura máxima que alcanza el agua con ${mm} de lluvia: cuanto más oscuro el azul, más agua. Probá cambiar la lluvia o tapar los desaguaderos bajo la ruta.`];
 }
@@ -83,7 +83,7 @@ function draw() {
   drawArrows(); drawRoad(); drawCulv(); stats();
   const n = [];
   if (S.ter === 'dsm') n.push('Satélite crudo: techos y árboles cuentan como "terreno". Comparalo con el corregido para ver cuánto cambia.');
-  if (lay === 'rio') n.push(S.culv === 'off' ? 'Desaguaderos tapados: la ruta funciona como un dique y frena al río.' : 'Desaguaderos limpios: el río puede dar la vuelta por los campos y pasar bajo la ruta.');
+  if (lay === 'rio') n.push(S.culv === 'off' ? 'Desaguaderos tapados: en el modelo, el río necesita más suba para cubrir buena parte del pueblo.' : 'Desaguaderos limpios: el río puede dar la vuelta por los campos y pasar bajo la ruta.');
   if (S.riv === 'high' && lay !== 'rio') n.push('Río 2,5 m más alto que el nivel del mapa satelital durante todo el evento: escenario ilustrativo, no es la escala de ningún puerto.');
   if (S.culv === 'off' && lay !== 'rio') n.push('Desaguaderos tapados: la Ruta 9 funciona como un dique.');
   $('scn-note').textContent = n.join(' ');
