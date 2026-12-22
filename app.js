@@ -83,7 +83,7 @@ function draw() {
   drawArrows(); drawRoad(); drawCulv(); stats();
   const n = [];
   if (S.ter === 'dsm') n.push('Satélite crudo: techos y árboles cuentan como "terreno". Comparalo con el corregido para ver cuánto cambia.');
-  if (lay === 'rio') n.push(S.culv === 'off' ? 'Desaguaderos tapados: en el modelo, el río necesita más suba para cubrir buena parte del pueblo.' : 'Desaguaderos limpios: el río puede dar la vuelta por los campos y pasar bajo la ruta.');
+  if (lay === 'rio') n.push(S.culv === 'off' ? 'Desaguaderos tapados: el modelo levanta la Ruta 9 y al agua le quedan menos caminos. Por eso hace falta más suba para cubrir buena parte del pueblo. Las calles más bajas se alcanzan igual, con algo más de 4 m.' : 'Desaguaderos limpios: el modelo supone que el agua puede pasar de un lado al otro de la Ruta 9. No está comprobado en el terreno.');
   if (S.riv === 'high' && lay !== 'rio') n.push('Río 2,5 m más alto que el nivel del mapa satelital durante todo el evento: escenario ilustrativo, no es la escala de ningún puerto.');
   if (S.culv === 'off' && lay !== 'rio') n.push('Desaguaderos tapados: la Ruta 9 funciona como un dique.');
   $('scn-note').textContent = n.join(' ');
@@ -139,12 +139,13 @@ function stats() {
   const z = D.zones[run()]; if (!z) { $('stats').innerHTML = ''; $('stathead').textContent = ''; return; }
   const p = z['pueblo'], c = z['corredor SE'];
   if (S.layer === 'rio') {
-    const zn = D.zones['dtm_180_on_norm'], zh = D.zones['dtm_180_on_high'];
-    $('stathead').textContent = 'En números: el río frente a la lluvia (180 mm, desaguaderos limpios)';
+    // Los tres datos usan el mismo estado de los desaguaderos que está elegido
+    const zn = D.zones[`dtm_180_${S.culv}_norm`], zh = D.zones[`dtm_180_${S.culv}_high`];
+    $('stathead').textContent = `En números, con desaguaderos ${S.culv === 'off' ? 'tapados' : 'limpios'}: cuánto tendría que subir el río y qué pasa si llueven 180 mm`;
     $('stats').innerHTML = [
-      [S.culv === 'off' ? 'más de 5 m' : 'más de 4 m', S.culv === 'off' ? 'tendría que subir el Bermejo, con desaguaderos tapados, para llegar a buena parte del pueblo (desde el nivel del mapa satelital)' : 'tendría que subir el Bermejo para tocar las calles más bajas (desde el nivel del mapa satelital)'],
-      [`${fmt(zn.pueblo.frac10 * 100)} %`, 'del pueblo pasa los 10 cm con el río al nivel del mapa satelital'],
-      [`${fmt(zh.pueblo.frac10 * 100)} %`, 'del pueblo pasa los 10 cm con el río 2,5 m más alto: no cambia']
+      [S.culv === 'off' ? 'más de 5 m' : 'más de 4 m', S.culv === 'off' ? 'tendría que subir el Bermejo para llegar a buena parte del pueblo (desde el nivel del mapa satelital)' : 'tendría que subir el Bermejo para tocar las calles más bajas (desde el nivel del mapa satelital)'],
+      [`${fmt(zn.pueblo.frac10 * 100)} %`, 'del pueblo pasa los 10 cm con 180 mm de lluvia y el río al nivel del mapa satelital'],
+      [`${fmt(zh.pueblo.frac10 * 100)} %`, 'del pueblo pasa los 10 cm con la misma lluvia y el río 2,5 m más alto: no cambia']
     ].map(([b, t]) => `<div><b>${b}</b><small>${t}</small></div>`).join('');
     return;
   }
@@ -232,7 +233,8 @@ async function init() {
   const labelZoom = window.innerWidth < 600 ? 15.5 : 14.5; // en celular los nombres largos se pisan: aparecen recién con más zoom
   const syncLabels = () => { if (map.getZoom() >= labelZoom) { if (!map.hasLayer(labL)) labL.addTo(map); } else if (map.hasLayer(labL)) map.removeLayer(labL); };
   map.on('zoomend', syncLabels); syncLabels();
-  const syncVillage = () => { for (const el of document.querySelectorAll('#map .lbl.vl')) el.style.display = map.getZoom() >= 14.5 ? 'none' : ''; };
+  // "Villa Escolar" se ve en la vista inicial (y al Resetear) y con menos zoom; se oculta solo al acercar más.
+  const syncVillage = () => { for (const el of document.querySelectorAll('#map .lbl.vl')) el.style.display = map.getZoom() >= 14.5 && map.getZoom() > initView.z ? 'none' : ''; };
   map.on('zoomend', syncVillage); syncVillage();
   window.L.polyline([[-26.6311, -58.6769], [-26.6296, -58.6742]], { color: '#d8f3ff', weight: 1.5, dashArray: '3 3', interactive: false }).addTo(map);
   for (const p of D.poi) {
