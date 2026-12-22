@@ -51,7 +51,7 @@ function explain() {
   const lay = S.layer, mm = `${S.rain} mm`;
   if (lay === 'anim') return ['Cómo corre el agua, hora por hora', `Llueven ${mm} durante las primeras 24 h y después para. Mirá cómo el agua se va juntando en los bajos y cuál queda estancada al final. Las flechas marcan hacia dónde corre.`];
   if (lay === 'tfirst') return ['Qué se moja primero', `Con ${mm}, cada color indica a qué hora ese lugar pasa los 10 cm de agua: rojo en las primeras horas, amarillo claro recién al final.`];
-  if (lay === 'rio') return ['¿Hasta dónde llegaría el Bermejo?', 'Mové la barra para elegir cuánto sube el río: lo azul es hasta dónde llegaría el agua según el modelo, no qué tan hondo quedaría. No es una crecida medida ni un pronóstico. ' + (S.culv === 'off' ? 'Con los desaguaderos tapados, en buena parte del pueblo hacen falta más de 5 m.' : 'Las calles más bajas del pueblo recién se alcanzan con más de 4 m.') + ' Se mide desde el nivel del río en el mapa satelital, no desde la escala de un puerto.'];
+  if (lay === 'rio') return ['¿Hasta dónde llegaría el Bermejo?', 'Mové la barra para elegir cuánto sube el río: lo azul es hasta dónde llegaría el agua según el modelo, no qué tan hondo quedaría. No es una crecida medida ni un pronóstico. ' + (S.culv === 'off' ? 'Con los desaguaderos tapados, en buena parte del pueblo hacen falta más de 5 m.' : 'Las calles más bajas del pueblo recién se alcanzan con más de 4 m.') + ' Se mide desde un nivel base, el del río en el mapa satelital: no es la altura de hoy ni la escala de un puerto.'];
   return ['Dónde se junta el agua', `Altura máxima que alcanza el agua con ${mm} de lluvia: cuanto más oscuro el azul, más agua. Probá cambiar la lluvia o tapar los desaguaderos bajo la ruta.`];
 }
 function draw() {
@@ -69,7 +69,9 @@ function draw() {
   $('rtext').textContent = riseText();
   $('timewrap').hidden = lay !== 'anim';
   $('tslider').value = S.t;
-  $('tout').textContent = `${S.t * 3} h` + (S.t * 3 <= 24 ? ' · lloviendo' : ' · ya paró');
+  const hs = S.t * 3;
+  $('tout').textContent = `${hs} h`;
+  $('ttext').textContent = hs < 24 ? `Está lloviendo: los ${S.rain} mm caen en total durante las primeras 24 h.` : hs === 24 ? `Termina la lluvia: ya cayeron los ${S.rain} mm.` : `Dejó de llover hace ${hs - 24} h: el agua que ya cayó sigue corriendo y juntándose.`;
   const [et, ex] = explain(); $('ex-title').textContent = et; $('ex-text').textContent = ex;
   $('legend').innerHTML = `<b style="font-size:13px;color:#9fbfb9">${LEGT[lay]}</b>` + LEG[lay].map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('');
   drawArrows(); drawCulv(); stats();
@@ -222,7 +224,7 @@ async function init() {
       window.L.DomEvent.disableClickPropagation(box);
       btn.addEventListener('click', () => map.fitBounds(bnd));
     }
-    const rb = window.L.DomUtil.create('button', 'reset-ctl', box); rb.type = 'button'; rb.id = 'reset-map'; rb.textContent = '↺ Resetear'; rb.title = 'Volver a la vista y los controles iniciales'; rb.setAttribute('aria-label', 'Resetear mapa');
+    const rb = window.L.DomUtil.create('button', 'reset-ctl', box); rb.type = 'button'; rb.id = 'reset-map'; rb.textContent = '↺ Resetear'; rb.title = 'Volver al inicio de esta vista del mapa'; rb.setAttribute('aria-label', 'Resetear mapa');
     return box;
   } });
   map.addControl(new VistaCtl());
@@ -307,10 +309,17 @@ async function init() {
     stop();
     for (const id of ['k-arrows', 'k-culv']) $(id).checked = true;
     map.closePopup();
-    applyPreset('zonas');
-    S.t = 6; $('tslider').value = 6;
-    if (initView) map.setView(initView.c, initView.z, { animate: false });
-    draw();
+    applyPreset(S.mode); // vuelve al inicio de la vista que se está mirando
+    const back = () => map.setView(initView.c, initView.z, { reset: true });
+    const same = () => map.getZoom() === initView.z && map.latLngToContainerPoint(initView.c).distanceTo(map.getSize().divideBy(2)) < 2;
+    back();
+    // Un acercamiento que ya había empezado puede pisar la vista al terminar:
+    // se vuelve a poner hasta que la persona use otra vez el mapa.
+    const box = map.getContainer(), uses = ['pointerdown', 'wheel', 'keydown', 'click'];
+    const keep = () => { if (!same()) back(); };
+    const off = () => { map.off('moveend', keep); for (const u of uses) box.removeEventListener(u, off, true); };
+    map.on('moveend', keep);
+    for (const u of uses) box.addEventListener(u, off, true);
   });
   draw();
 }

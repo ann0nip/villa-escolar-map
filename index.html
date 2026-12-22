@@ -79,7 +79,8 @@ button{font:inherit;cursor:pointer}
 .stathead{margin:18px 0 0;font-size:15px;color:#b7cfca}
 [hidden]{display:none!important}
 #risewrap .ticks{padding:0 4px}
-#risewrap p{margin:8px 0 2px;color:#fff;font-weight:600}
+#risewrap p,#timewrap p{margin:8px 0 2px;color:#fff;font-weight:600}
+#risewrap p.base{color:#b7cfca;font-weight:400;font-size:14px}
 .leg i[style*=transparent]{border:1px dashed #b7cfca}
 .note{font-size:14px;color:#b7cfca;margin-top:10px}
 .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:8px}
@@ -298,7 +299,6 @@ table.obras td{vertical-align:top}
 <nav class="nav" aria-label="Secciones"><div class="wrap">
  <b>Villa Escolar<span class="hide-sm"> · Plan preventivo en caso de lluvias intensas</span></b>
  <ul>
-  <li><a href="#que-hago">Si llueve</a></li>
   <li><a href="#claves">3 claves</a></li>
   <li><a href="#mapa">Mapa</a></li>
   <li><a href="#obras">Obras</a></li>
@@ -310,22 +310,11 @@ table.obras td{vertical-align:top}
 <header class="hero" id="inicio">
  <div class="wrap">
   <div class="eyebrow">Villa Escolar, Depto. Laishí, Formosa · Simulación ante lluvias fuertes (100 a 180 milímetros en 24 horas)</div>
-  <h1>Dónde se junta el agua en Villa Escolar cuando llueve fuerte</h1>
+  <h1>¿Dónde se junta el agua en Villa Escolar cuando llueve fuerte?</h1>
   <p class="lede"><svg class="lede-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 19v1"/><path d="M8 14v1"/><path d="M16 19v1"/><path d="M16 14v1"/><path d="M12 21v1"/><path d="M12 16v1"/></svg><span>La lluvia queda atrapada en el pueblo, sin desagües. <b>El río también hay que seguirlo: mirá los avisos oficiales.</b></span></p>
   <p class="updated">Actualizado el 22/12/2026</p>
  </div>
 </header>
-
-<section class="band" id="que-hago">
- <div class="wrap">
-  <h2>Qué hago si llueve fuerte</h2>
-  <ol class="steps">
-   <li><b>Antes:</b> levantá del piso documentos, remedios, colchones y aparatos eléctricos. Destapá la cuneta de tu frente. Tené cargado el celular y a mano los teléfonos de Defensa Civil, la Policía y el Hospital.</li>
-   <li><b>Mientras llueve:</b> evitá las calles al sur de Av. Sarmiento, el tramo sur de Av. Corrientes y la franja entre la Ruta 9 asfaltada y el río, camino a Mansilla. No cruces calles tapadas de agua, ni a pie ni en vehículo.</li>
-   <li><b>Si entra agua a tu casa:</b> cortá la luz solo si llegás a la llave sin pisar agua. No toques cables ni artefactos mojados. Si el agua sigue subiendo, andá a un lugar más alto y avisá a Defensa Civil o a la Policía.</li>
-  </ol>
- </div>
-</section>
 
 <section class="band" id="claves">
  <div class="wrap">
@@ -351,7 +340,8 @@ table.obras td{vertical-align:top}
     <span class="num">3</span>
     <h2>¿Y el río?</h2>
     <ul>
-     <li>Según el mapa satelital, el río tendría que subir <b>más de 4 m</b> sobre el nivel que figura en ese mapa (no es una medición de un día concreto) para tocar las calles más bajas. Con los desaguaderos tapados, en buena parte del pueblo hacen falta más de 5 m.</li>
+     <li>Según el modelo, el agua tocaría las calles más bajas si el río sube <b>más de 4 m</b> desde su nivel base. Con los desaguaderos tapados, en buena parte del pueblo hacen falta más de 5 m.</li>
+     <li><b>Ese nivel base no es la altura de hoy:</b> es la del río en el mapa satelital, hecho con datos de 2011 a 2015. Si hoy el río ya está más alto que esa base, falta menos para que llegue.</li>
      <li>Si el <b>río Paraguay</b> está alto, hace de tapón y no deja salir bien el agua del Bermejo. Para enero se estiman alturas muy grandes en Puerto Formosa, pero <b>no dicen cuánto subiría el Bermejo en Villa Escolar</b>: no encontramos un dato público que permita calcularlo.</li>
      <li><b>Una crecida grande no se puede descartar.</b> Seguí los avisos oficiales: <a href="https://contenidosweb.prefecturanaval.gob.ar/alturas/">alturas de los ríos (Prefectura)</a>, <a href="https://alerta.ina.gob.ar/">alertas del INA</a> y <a href="https://www.smn.gob.ar/alertas">alertas del SMN</a>.</li>
     </ul>
@@ -373,16 +363,18 @@ table.obras td{vertical-align:top}
    <div class="mapcol">
     <div id="map" role="application" aria-label="Mapa de simulación de anegamiento"></div>
     <div id="timewrap" hidden>
-     <div class="timehead"><span>Hora desde que empieza a llover</span><output id="tout" aria-live="off">18 h</output></div>
-     <div class="timebar"><button id="play" type="button" class="playbtn" aria-label="Reproducir">▶</button><input type="range" id="tslider" min="1" max="16" value="6" aria-label="Hora desde que empieza a llover"></div>
-     <div class="ticks" aria-hidden="true"><span>3 h</span><span>24 h · para de llover</span><span>48 h</span></div>
+     <div class="timehead"><span>Tiempo desde que empezó la lluvia</span><output id="tout" aria-live="off">18 h</output></div>
+     <div class="timebar"><button id="play" type="button" class="playbtn" aria-label="Reproducir">▶</button><input type="range" id="tslider" min="1" max="16" value="6" aria-label="Horas desde que empezó la lluvia"></div>
+     <div class="ticks" aria-hidden="true"><span>3 h</span><span>24 h · termina la lluvia</span><span>48 h</span></div>
+     <p id="ttext"></p>
     </div>
 
     <div id="risewrap" hidden>
-     <div class="timehead"><label for="rslider">Si el río sube</label><output id="rout" for="rslider" aria-live="off">4 m</output></div>
+     <div class="timehead"><label for="rslider">Si el río sube desde el nivel base</label><output id="rout" for="rslider" aria-live="off">4 m</output></div>
      <div class="timebar"><input type="range" id="rslider" min="1" max="6" step="1" value="4"></div>
      <div class="ticks" aria-hidden="true"><span>1 m</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6 m</span></div>
      <p id="rtext"></p>
+     <p class="base">Nivel base: el del río en el mapa satelital (datos de 2011 a 2015). No es la altura de hoy.</p>
     </div>
 
    <div class="maplegend" aria-label="Referencias del mapa">
@@ -485,7 +477,7 @@ Compartamos esta información, realizada con una simulación satelital, para que
   <details><summary>Servicio Meteorológico Nacional (SMN): lluvias</summary><p><a href="https://repositorio.smn.gob.ar/bitstream/handle/20.500.12160/3355/0066CL2026.pdf?isAllowed=y&seq=1">Pronóstico trimestral diciembre 2026 – febrero 2027</a>: lluvias superiores a la normal en Formosa. Los 100 y 180 mm del simulador salen de la alerta roja del 18–19/12/2026 para el Depto. Laishí, según <a href="https://www.cadena3.com/noticia/sociedad/alerta-roja-por-tormentas-en-chaco-corrientes-y-formosa-esperan-lluvias-de-hasta-180-milimetros_623045">Cadena 3 (18/12/2026)</a>.</p></details>
   <details><summary>COREBE: altura del Bermejo en General Mansilla</summary><p><a href="https://corebe.org.ar/wp-content/uploads/2022/05/parte-hidrologico.pdf">Último parte hidrológico</a>. Máximo registrado en Mansilla: 7,55 m. Es la lectura de la regla de ese puerto, no cuánto subió el río; COREBE aclara que sus datos son provisorios. Contacto: <a href="mailto:sih@corebe.org.ar">sih@corebe.org.ar</a>.</p></details>
   <details><summary>INA y Prefectura: altura del río Paraguay</summary><p>Puerto Formosa: alerta 7,80 m, evacuación 8,30 m. <a href="https://contenidosweb.prefecturanaval.gob.ar/alturas/">Alturas de hoy (Prefectura)</a>. Ojo: la estación “Bermejo” está en Puerto Bermejo y mide el <b>río Paraguay</b>, no el Bermejo.</p><p>Estimaciones para enero en Puerto Formosa, consultadas el 21/12/2026: 9,40 a 9,41 m, según Juan Borús (INA), en <a href="https://www.diariopinion.com.ar/12284-el-rio-paraguay-podria-rozar-los-941-metros-en-formosa-y-escalaria-al-septimo-lugar-historico">Diario Opinión</a>; y 11,45 m para el 1/1/2027 (rango de 10,60 a 12,31 m), según el <a href="https://alerta.ina.gob.ar/ina/08-PRONOSTICOS/graficos/puerto_formosa_prono.csv">pronóstico del INA</a>, que se actualiza y puede mostrar otros valores.</p></details>
-  <details><summary>Cómo leer las alturas del río</summary><ul class="leer"><li>Los metros del mapa del río se miden desde el nivel del río que figura en el mapa satelital, no desde la escala de ningún puerto.</li><li>La altura que informan COREBE o el INA es la lectura de una regla fija en cada puerto: no dice cuánto subió el río respecto de lo normal y no se puede comparar con los metros del mapa.</li><li>Según este modelo, si el río subiera <b>unos 6 m</b> sobre el nivel del mapa satelital, llegaría a casi todo el pueblo con los desaguaderos limpios (alrededor del 92 %) y a alrededor del 76 % con los tapados. No es una crecida medida en Villa Escolar.</li><li>En el simulador, con 180 mm de lluvia y el río 2,5 m más alto, la parte del pueblo con más de 10 cm no cambia: 19 %.</li><li>Los centímetros de las zonas inundables son agua de lluvia en la calle, no el río.</li></ul></details>
+  <details><summary>Cómo leer las alturas del río</summary><ul class="leer"><li>Los metros del mapa del río se miden desde un nivel base: el del río en el <a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM">mapa satelital Copernicus</a>, hecho con datos de 2011 a 2015. No es la altura de hoy ni la escala de ningún puerto, y no sabemos a qué altura del río corresponde.</li><li>La altura que informan COREBE o el INA es la lectura de una regla fija en cada puerto: no dice cuánto subió el río respecto de lo normal y no se puede comparar con los metros del mapa.</li><li>Según este modelo, si el río subiera <b>unos 6 m</b> sobre el nivel del mapa satelital, llegaría a casi todo el pueblo con los desaguaderos limpios (alrededor del 92 %) y a alrededor del 76 % con los tapados. No es una crecida medida en Villa Escolar.</li><li>En el simulador, con 180 mm de lluvia y el río 2,5 m más alto, la parte del pueblo con más de 10 cm no cambia: 19 %.</li><li>Los centímetros de las zonas inundables son agua de lluvia en la calle, no el río.</li></ul></details>
  </div>
 </section>
 
