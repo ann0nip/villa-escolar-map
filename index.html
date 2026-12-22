@@ -65,7 +65,7 @@ button{font:inherit;cursor:pointer}
 .chk{display:flex;align-items:center;gap:8px;margin:6px 0}.chk input{flex:none;width:20px;height:20px}
 .leg{display:flex;flex-direction:column;gap:3px;font-size:14px}
 .leg span{display:flex;align-items:center;gap:8px}.leg i{width:22px;height:12px;border-radius:2px;display:inline-block;flex:none}
-#timewrap{background:var(--deep2);border-radius:10px;padding:10px 14px 8px;border:2px solid #fde68a}
+#timewrap,#risewrap{background:var(--deep2);border-radius:10px;padding:10px 14px 8px;border:2px solid #fde68a}
 .timehead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-weight:700;color:#fff}
 .timehead output{font:800 22px/1.1 Archivo,system-ui,sans-serif;color:#fde68a;font-variant-numeric:tabular-nums}
 .timebar{display:flex;align-items:center;gap:10px;margin-top:6px}
@@ -83,6 +83,9 @@ button{font:inherit;cursor:pointer}
 .adv[open] summary::before{transform:rotate(90deg)}
 .stathead{margin:18px 0 0;font-size:15px;color:#b7cfca}
 [hidden]{display:none!important}
+#risewrap .ticks{padding:0 4px}
+#risewrap p{margin:8px 0 2px;color:#fff;font-weight:600}
+.leg i[style*=transparent]{border:1px dashed #b7cfca}
 .note{font-size:14px;color:#b7cfca;margin-top:10px}
 .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:8px}
 .stat div{border-top:1px solid #2d5a62;padding-top:8px}
@@ -93,7 +96,7 @@ button{font:inherit;cursor:pointer}
 .lbl{background:none;border:0;color:#fff;font:700 12px "Source Sans 3",sans-serif;text-shadow:0 0 3px #000,0 0 6px #000;white-space:nowrap}
 .lbl.lag{color:#d8f3ff}
 .lbl.il span{display:inline-block;color:#fff;font-size:12px;background:rgba(46,16,101,.85);border:1px solid rgba(255,255,255,.75);border-radius:5px;padding:0 5px;text-shadow:none;line-height:18px}
-.lbl.il,.lbl.lag{margin:0!important}
+.lbl.izq{text-align:right}
 @media(max-width:760px){.inst span{width:18px;height:18px;font-size:11px;border-width:1.5px;transform:translate(2px,2px)}}
 /* Celular: separa un poco los círculos C (Comisaría) y H (Hospital), que se pisan; sus coordenadas no cambian */
 @media(max-width:599px){.inst.inst-C span{transform:translate(1px,0)}.inst.inst-H span{transform:translate(5px,7px)} /* valores iniciales; app.js los ajusta según el zoom */
@@ -279,7 +282,7 @@ table.obras td{vertical-align:top}
 /* celular: explicación y controles pegados al mapa; referencias y números después */
 @media(max-width:900px){
  .mapcol{display:contents}
- .mapgrid #map{order:1}.mapgrid #timewrap{order:2}.mapgrid .ctl{order:3}.mapgrid .maplegend{order:4}.mapgrid .statbox{order:5}
+ .mapgrid #map{order:1}.mapgrid #timewrap,.mapgrid #risewrap{order:2}.mapgrid .ctl{order:3}.mapgrid .maplegend{order:4}.mapgrid .statbox{order:5}
 }
 @media(max-width:760px){
  .leaflet-touch .leaflet-bar a{width:40px;height:40px;line-height:40px;font-size:20px}
@@ -368,6 +371,13 @@ table.obras td{vertical-align:top}
      <div class="timehead"><span>Hora desde que empieza a llover</span><output id="tout" aria-live="off">18 h</output></div>
      <div class="timebar"><button id="play" type="button" class="playbtn" aria-label="Reproducir">▶</button><input type="range" id="tslider" min="1" max="16" value="6" aria-label="Hora desde que empieza a llover"></div>
      <div class="ticks" aria-hidden="true"><span>3 h</span><span>24 h · para de llover</span><span>48 h</span></div>
+    </div>
+
+    <div id="risewrap" hidden>
+     <div class="timehead"><label for="rslider">Si el río sube</label><output id="rout" for="rslider" aria-live="off">4 m</output></div>
+     <div class="timebar"><input type="range" id="rslider" min="1" max="6" step="1" value="4"></div>
+     <div class="ticks" aria-hidden="true"><span>1 m</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6 m</span></div>
+     <p id="rtext"></p>
     </div>
 
    <div class="maplegend" aria-label="Referencias del mapa">
