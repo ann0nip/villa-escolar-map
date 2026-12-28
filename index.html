@@ -31,7 +31,7 @@ button{font:inherit;cursor:pointer}
 .nav .wrap{display:flex;align-items:center;gap:18px;min-height:52px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
 .nav b{flex:none;color:#fff;font-family:Archivo,system-ui,sans-serif;white-space:nowrap}
 .nav ul{display:flex;gap:4px 14px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap;font-size:15px}
-.nav a{text-decoration:none;color:#cfe2de}.nav a:hover{color:#fff;text-decoration:underline}
+.nav a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;text-decoration:none;color:#cfe2de}.nav a:hover{color:#fff;text-decoration:underline}
 
 /* hero */
 .hero{background:var(--deep);color:var(--on);padding:34px 0 26px}
@@ -210,6 +210,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .claves ul{margin:0;padding-left:1.15em}.claves li{margin:.35em 0}
 .inst4{margin:10px 0 0;font-size:16px;line-height:1.9}
 .nw{white-space:nowrap}
+.show-sm{display:none}
 .presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
 .presets button{background:#0e2f36;color:#eaf3f1;border:2px solid #3b6b73;border-radius:12px;padding:10px 14px;font-weight:700;min-height:56px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:2px;line-height:1.2}
 .presets button small{font-weight:400;font-size:14px;color:#b7cfca}
@@ -222,8 +223,8 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
  body{font-size:16px}
  .wrap{padding:0 16px}
  .hide-sm{display:none}
- .nav .wrap{flex-wrap:wrap;gap:0;min-height:48px;padding-top:8px;padding-bottom:2px}
- .nav ul{flex:1 0 100%;justify-content:space-between;gap:4px 10px;white-space:nowrap;padding:4px 0 8px}
+ .nav .wrap{flex-wrap:wrap;gap:0;min-height:48px;padding-top:8px;padding-bottom:0}
+ .nav ul{flex:1 0 100%;justify-content:space-between;gap:0 4px;white-space:nowrap;padding:0}
  .show-sm{display:inline}
  .nav ul::-webkit-scrollbar{display:none}
  .hero{padding:26px 0 20px}
@@ -292,8 +293,8 @@ table.obras td{vertical-align:top}
 .rios{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:14px 0}
 @media(max-width:1000px){.rios{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.rios{grid-template-columns:minmax(0,1fr);gap:10px}}
-.rios article{background:var(--card);border-radius:12px;padding:14px 16px;border-top:6px solid var(--ok)}
-.rios article.par{border-top-color:var(--blue)}
+.rios article{background:var(--card);border-radius:12px;padding:14px 16px;border-top:6px solid #cbd5e1}
+.rios article.g-evac{border-top-color:var(--acc)}.rios article.g-aler{border-top-color:#f59e0b}
 .rios small{display:block;font-size:14px;color:var(--mute);font-weight:600}
 .rios h3{margin:2px 0 6px}
 .rios .alt{font:800 32px/1.1 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:0}
@@ -329,9 +330,9 @@ table.obras td{vertical-align:top}
 
 <header class="hero" id="inicio">
  <div class="wrap">
-  <div class="eyebrow">Villa Escolar, Depto. Laishí, Formosa · Simulación ante lluvias fuertes (100 a 180 milímetros en 24 horas)</div>
-  <h1>¿Dónde se junta el agua en Villa Escolar cuando llueve fuerte?</h1>
-  <p class="lede"><svg class="lede-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 19v1"/><path d="M8 14v1"/><path d="M16 19v1"/><path d="M16 14v1"/><path d="M12 21v1"/><path d="M12 16v1"/></svg><span>La lluvia queda atrapada en el pueblo, sin desagües. <b>El río también hay que seguirlo: mirá los avisos oficiales.</b></span></p>
+  <div class="eyebrow">Villa Escolar, Formosa</div>
+  <h1>¿Dónde se junta el agua en Villa Escolar cuando llueve mucho?</h1>
+  <p class="lede"><svg class="lede-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 19v1"/><path d="M8 14v1"/><path d="M16 19v1"/><path d="M16 14v1"/><path d="M12 21v1"/><path d="M12 16v1"/></svg><span>Sobre todo en el <b>sur y sudoeste del pueblo</b>, porque la lluvia queda atrapada, sin desagües. El río también hay que seguirlo: <a href="#rios"><b>mirá cómo está hoy</b></a>.</span></p>
   <p class="updated">Actualizado el 28/12/2026</p>
  </div>
 </header>
@@ -343,27 +344,26 @@ table.obras td{vertical-align:top}
     <span class="num">1</span>
     <h2>Zonas más inundables</h2>
     <ul>
-     <li><b>Sur y sudoeste del pueblo</b>, hacia la laguna: al sur de Av. Sarmiento, con 180 mm de lluvia la simulación da hasta 58–65 cm de altura de agua acumulada en la calle; en el tramo sur de Av. Corrientes, hasta unos 31 cm.</li>
-     <li><b>La franja entre la Ruta 9 asfaltada y el río, camino a Mansilla</b>: con 180 mm de lluvia, más del 40 % de esa franja pasa los 30 cm de agua (las zonas que se inundan se ven en azul en el mapa).</li>
+     <li><b>Sur y sudoeste del pueblo</b>, hacia la laguna. Con 180 mm de lluvia, al sur de Av. Sarmiento se juntarían hasta 58–65 cm de agua en la calle.</li>
+     <li><b>La zona entre la Ruta 9 asfaltada y el río</b>, camino a Mansilla.</li>
     </ul>
    </article>
    <article>
     <span class="num">2</span>
     <h2>Cómo corre el agua</h2>
     <ul>
-     <li>El pueblo está sobre una <strong>loma natural</strong>, entre el Bermejo (a poco más de 1 km al oeste del centro) y la Ruta 9 asfaltada (al noreste). La parte más alta está del lado del río; desde ahí el terreno baja sobre todo hacia el <strong>sur y el sudeste</strong> (la laguna) y, en menor medida, hacia la ruta.</li>
-     <li>Una parte va hacia la <b>Ruta 9 asfaltada</b>, que bordea el pueblo por el noreste y sale por sus desaguaderos.</li>
-     <li>Otra parte va hacia el <b>sur, a la laguna</b>.</li>
+     <li>El pueblo está sobre una loma: el lado del río es el más alto.</li>
+     <li>El agua baja sobre todo hacia el <b>sur y el sudeste, a la laguna</b>.</li>
+     <li>Una parte va hacia la <b>Ruta 9 asfaltada</b> y sale por los desaguaderos.</li>
     </ul>
    </article>
    <article class="rio">
     <span class="num">3</span>
     <h2>¿Y el río?</h2>
     <ul>
-     <li>Según el modelo, el agua tocaría las calles más bajas si el río sube <b>más de 4 m</b> desde su nivel base. Con los desaguaderos tapados, en buena parte del pueblo hacen falta más de 5 m.</li>
-     <li><b>Ese nivel base no es la altura de hoy:</b> es la del río en el mapa satelital, hecho con datos de 2011 a 2015. Si hoy el río ya está más alto que esa base, falta menos para que llegue.</li>
-     <li>Si el <b>río Paraguay</b> está alto, hace de tapón y no deja salir bien el agua del Bermejo. COREBE nos confirmó que ese efecto llega hasta el puente General Mansilla. Para enero se estiman alturas muy grandes en Puerto Formosa, pero <b>no dicen cuánto subiría el Bermejo en Villa Escolar</b>: según COREBE, no hay estudios que lo calculen.</li>
-     <li><b>Una crecida grande no se puede descartar.</b> Seguí los avisos oficiales: <a href="https://contenidosweb.prefecturanaval.gob.ar/alturas/">alturas de los ríos (Prefectura)</a>, <a href="https://alerta.ina.gob.ar/">alertas del INA</a> y <a href="https://www.smn.gob.ar/alertas">alertas del SMN</a>.</li>
+     <li>Según el modelo, tendría que subir <b>más de 4 m</b> desde su nivel base para tocar las calles más bajas. Ese nivel <b>no es la altura de hoy</b>.</li>
+     <li>Si el <b>río Paraguay</b> está alto, hace de tapón y el Bermejo no puede salir bien.</li>
+     <li><b>Una crecida grande no se puede descartar.</b> Mirá <a href="#rios">los ríos hoy</a> y seguí los avisos de <a href="https://contenidosweb.prefecturanaval.gob.ar/alturas/">Prefectura</a>, <a href="https://alerta.ina.gob.ar/">INA</a> y <a href="https://www.smn.gob.ar/alertas">SMN</a>.</li>
     </ul>
    </article>
   </div>
@@ -503,7 +503,7 @@ Compartamos esta información, realizada con una simulación satelital, para que
   <h2>Fuentes</h2>
   <p class="lead-src">Tocá una fuente para ver el detalle.</p>
   <details><summary>Google Maps y OpenStreetMap: calles, instituciones y rutas</summary><p>De Google Maps: nombres de calles, las 4 instituciones en su posición real y la Ruta 9 asfaltada. De <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>: trazado de calles, río y laguna.</p></details>
-  <details><summary>Copernicus: altura del terreno y simulación propia</summary><p><a href="https://registry.opendata.aws/copernicus-dem/">Copernicus GLO-30</a>, corregido con <a href="https://esa-worldcover.org/">ESA WorldCover</a>. Simulación 2D con 100 y 180 mm de lluvia y desaguaderos limpios o tapados. La grilla de 30 m no ve cunetas.</p></details>
+  <details><summary>Copernicus: altura del terreno y simulación propia</summary><p><a href="https://registry.opendata.aws/copernicus-dem/">Copernicus GLO-30</a>, corregido con <a href="https://esa-worldcover.org/">ESA WorldCover</a>. Simulación 2D con 100 y 180 mm de lluvia y desaguaderos limpios o tapados. Con 180 mm, en el tramo sur de Av. Corrientes se juntarían hasta unos 31 cm de agua en la calle. La grilla de 30 m no ve cunetas.</p></details>
   <details><summary>Servicio Meteorológico Nacional (SMN): lluvias</summary><p><a href="https://repositorio.smn.gob.ar/bitstream/handle/20.500.12160/3355/0066CL2026.pdf?isAllowed=y&seq=1">Pronóstico trimestral diciembre 2026 – febrero 2027</a>: lluvias superiores a la normal en Formosa. Los 100 y 180 mm del simulador salen de la alerta roja del 18–19/12/2026 para el Depto. Laishí, según <a href="https://www.cadena3.com/noticia/sociedad/alerta-roja-por-tormentas-en-chaco-corrientes-y-formosa-esperan-lluvias-de-hasta-180-milimetros_623045">Cadena 3 (18/12/2026)</a>.</p></details>
   <details><summary>COREBE: altura del Bermejo en General Mansilla</summary><p><a href="https://corebe.org.ar/wp-content/uploads/2022/05/parte-hidrologico.pdf">Último parte hidrológico</a>. Máximo registrado en Mansilla: 8,00 m, en marzo de 1981, según la serie histórica que nos mandó COREBE el 28/12/2026 (del 11/07/1972 al 31/10/2026, con períodos sin datos). El parte todavía muestra 7,55 m como máximo, pero en esa serie el río pasó esa marca en 9 años distintos. Es la lectura de la regla de ese puerto, no cuánto subió el río; COREBE aclara que sus datos son provisorios. Contacto: <a href="mailto:sih@corebe.org.ar">sih@corebe.org.ar</a>.</p><p>Alturas actualizadas: <a href="https://snih.hidricosargentina.gob.ar/Inicio.aspx">Sistema Nacional de Información Hídrica (SNIH)</a>, menú izquierdo, “Red Hidrológica COREBE”, estación 2610 - Puerto Velaz (es la de General Mansilla).</p><p>Qué más nos respondió COREBE el 28/12/2026:</p><ul class="leer"><li>No tiene registros de hasta dónde llegó el agua en Villa Escolar en las crecidas importantes.</li><li>No hay niveles fijos de evacuación para General Mansilla, porque dependen mucho del río Paraguay. Tampoco nos indicó un nivel de alerta.</li><li>Cuando el río Paraguay está alto, hace de tapón y no deja salir el agua del Bermejo. Ese efecto llega hasta el puente General Mansilla. No hay estudios que digan cuánto sube el Bermejo por eso.</li></ul></details>
   <details><summary>INA y Prefectura: altura del río Paraguay</summary><p>Puerto Formosa: alerta 7,80 m, evacuación 8,30 m. <a href="https://contenidosweb.prefecturanaval.gob.ar/alturas/">Alturas de hoy (Prefectura)</a>. Ojo: la estación “Bermejo” está en Puerto Bermejo y mide el <b>río Paraguay</b>, no el Bermejo.</p><p>Puerto Formosa marcó 10,40 m el 28/12/2026. Ese día, el <a href="https://alerta.ina.gob.ar/ina/08-PRONOSTICOS/graficos/puerto_formosa_prono.csv">pronóstico del INA</a> estimaba que seguiría subiendo hasta unos 10,90 m alrededor del 9/1/2027 (rango de 9,95 a 11,85 m). Se actualiza seguido y puede mostrar otros valores.</p></details>
@@ -518,6 +518,7 @@ Compartamos esta información, realizada con una simulación satelital, para que
   <p>Desarrollado por <b>Juan Martin Gimenez Yunis (AKA Ann0nip)</b>.</p>
  </div></div></section>
 
+<script src="rios.js"></script>
 <script src="vendor/leaflet.js"></script>
 <script src="data.js"></script>
 <script src="layers-bundle/b01.js"></script>
