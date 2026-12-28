@@ -345,26 +345,35 @@ if ($('share-native')) {
 // ---- Alturas de los ríos en vivo (base pública del INA, se lee directo desde el navegador) ----
 // diaria: Prefectura carga una lectura por día, sin hora. Las otras son estaciones automáticas, cada 4 horas.
 const RIOS = [
-  { serie: 6697, rio: 'Río Bermejo', n: 'El Colorado', rol: 'Está río arriba: si sube rápido, esa agua llega después a Mansilla.' },
-  { serie: 6918, rio: 'Río Bermejo', n: 'General Mansilla', rol: 'Es la medición más cercana al pueblo. No tiene un nivel fijo de evacuación.' },
-  { serie: 58, rio: 'Río Paraguay', n: 'Puerto Bermejo', diaria: true, alerta: 6.5, evac: 7, rol: 'Cerca de donde desemboca el Bermejo. Si está alto, hace de tapón.' },
-  { serie: 57, rio: 'Río Paraguay', n: 'Puerto Formosa', diaria: true, alerta: 7.8, evac: 8.3, rol: 'Muestra cómo viene el Paraguay desde más arriba.' }
+  { serie: 6697, sitio: 2188, rio: 'Río Bermejo', n: 'El Colorado', rol: 'Está río arriba: si sube rápido, esa agua llega después a Mansilla.' },
+  { serie: 6918, sitio: 2194, rio: 'Río Bermejo', n: 'General Mansilla', rol: 'Es la medición más cercana al pueblo. No tiene un nivel fijo de evacuación.' },
+  { serie: 58, sitio: 58, rio: 'Río Paraguay', n: 'Puerto Bermejo', diaria: true, alerta: 6.5, evac: 7, rol: 'Cerca de donde desemboca el Bermejo. Si está alto, hace de tapón.' },
+  { serie: 57, sitio: 57, rio: 'Río Paraguay', n: 'Puerto Formosa', diaria: true, alerta: 7.8, evac: 8.3, rol: 'Muestra cómo viene el Paraguay desde más arriba.' }
 ];
 const HORA = 3600e3, DIAS_RIOS = 10;
 const cuando = (t, o) => new Date(t).toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', hourCycle: 'h23', ...o });
 const dia = t => cuando(t, { day: '2-digit', month: '2-digit' });
 const hora = t => cuando(t, { hour: '2-digit', minute: '2-digit' });
-async function leerRio(r) {
-  const f = ms => new Date(ms).toISOString().slice(0, 10), corte = new AbortController(), reloj = setTimeout(() => corte.abort(), 15000);
+async function pedir(url) {
+  const corte = new AbortController(), reloj = setTimeout(() => corte.abort(), 12000);
   try {
-    const res = await fetch(`https://alerta.ina.gob.ar/a5/obs/puntual/series/${r.serie}/observaciones?timestart=${f(Date.now() - DIAS_RIOS * 24 * HORA)}&timeend=${f(Date.now() + 24 * HORA)}&format=json`, { signal: corte.signal, cache: 'no-store' });
+    const res = await fetch(url, { signal: corte.signal, cache: 'no-store' });
     if (!res.ok) throw new Error(`INA ${res.status}`);
-    const l = (await res.json()).filter(o => typeof o.valor === 'number').map(o => ({ t: Date.parse(o.timestart), v: o.valor })).filter(o => o.t <= Date.now()).sort((a, b) => a.t - b.t);
-    // Descarta una lectura final disparatada del sensor: a más de 1,5 m de la mediana de las últimas 5
-    const m = l.slice(-5).map(o => o.v).sort((a, b) => a - b)[Math.floor(Math.min(l.length, 5) / 2)];
-    while (l.length && Math.abs(l[l.length - 1].v - m) > 1.5) l.pop();
-    return l;
+    return await res.json();
   } finally { clearTimeout(reloj); }
+}
+async function leerRio(r) {
+  const f = ms => new Date(ms).toISOString().slice(0, 10), d = f(Date.now() - DIAS_RIOS * 24 * HORA), h = f(Date.now() + 24 * HORA), ina = 'https://alerta.ina.gob.ar';
+  let obs;
+  try { obs = await pedir(`${ina}/a5/obs/puntual/series/${r.serie}/observaciones?timestart=${d}&timeend=${h}&format=json`); }
+  catch { // El INA publica lo mismo en otro servicio, con la hora argentina sin aclarar
+    obs = (await pedir(`${ina}/pub/datos/datos&timeStart=${d}&timeEnd=${h}&seriesId=${r.serie}&siteCode=${r.sitio}&varId=2&format=json`)).data.map(o => ({ valor: o.valor, timestart: o.timestart + '-03:00' }));
+  }
+  const l = obs.filter(o => typeof o.valor === 'number').map(o => ({ t: Date.parse(o.timestart), v: o.valor })).filter(o => o.t <= Date.now()).sort((a, b) => a.t - b.t);
+  // Descarta una lectura final disparatada del sensor: a más de 1,5 m de la mediana de las últimas 5
+  const m = l.slice(-5).map(o => o.v).sort((a, b) => a - b)[Math.floor(Math.min(l.length, 5) / 2)];
+  while (l.length && Math.abs(l[l.length - 1].v - m) > 1.5) l.pop();
+  return l;
 }
 function tarjetaRio(r, l) {
   const cab = `<small>${r.rio}</small><h3>${r.n}</h3>`, pie = `<p class="rol">${r.rol}</p>`;
