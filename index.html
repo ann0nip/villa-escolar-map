@@ -284,6 +284,25 @@ table.obras td{vertical-align:top}
  .leaflet-touch .leaflet-bar a{width:40px;height:40px;line-height:40px;font-size:20px}
  .vista-ctl button{line-height:40px!important}
 }
+/* alturas de los ríos en vivo */
+.rioscab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.rioscab p{margin:0;color:var(--mute);font-size:15px}
+.rioscab button{background:#fff;color:var(--ink);border:1px solid #94a3b8;border-radius:8px;padding:8px 14px;min-height:44px;font-weight:700;font-size:15px}
+.rioscab button:disabled{opacity:.6;cursor:default}
+.rios{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:14px 0}
+@media(max-width:1000px){.rios{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rios{grid-template-columns:minmax(0,1fr);gap:10px}}
+.rios article{background:var(--card);border-radius:12px;padding:14px 16px;border-top:6px solid var(--ok)}
+.rios article.par{border-top-color:var(--blue)}
+.rios small{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.rios h3{margin:2px 0 6px}
+.rios .alt{font:800 32px/1.1 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:0}
+.rios .tend{font-weight:700;margin:4px 0 0}
+.rios .cuando,.rios .rol{font-size:15px;color:var(--mute);margin:4px 0 0}
+.rios .niv{display:inline-block;font-size:14px;font-weight:700;line-height:1.35;border-radius:6px;padding:4px 8px;margin:8px 0 0}
+.rios .niv.evac{background:var(--acc);color:#fff}.rios .niv.aler{background:#f59e0b;color:#1b1203}
+.rios .niv.viejo{background:#e2e8f0;color:#13201f}
+#rios .small a{color:var(--blue)}
 </style>
 <!-- PostHog: visitas de Villa Escolar (mismo proyecto que Ann0nip.com; filtrar por host villa-escolar.netlify.app). Solo cuenta en el sitio publicado. -->
 <script>
@@ -300,6 +319,7 @@ table.obras td{vertical-align:top}
  <b>Villa Escolar<span class="hide-sm"> · Plan preventivo en caso de lluvias intensas</span></b>
  <ul>
   <li><a href="#claves">3 claves</a></li>
+  <li><a href="#rios">Ríos</a></li>
   <li><a href="#mapa">Mapa</a></li>
   <li><a href="#obras">Obras</a></li>
   <li><!-- <a href="#vecinos">Fotos vecinales</a> --></li>
@@ -347,6 +367,16 @@ table.obras td{vertical-align:top}
     </ul>
    </article>
   </div>
+ </div>
+</section>
+
+<section class="band" id="rios">
+ <div class="wrap">
+  <h2>Los ríos hoy</h2>
+  <div class="rioscab"><p id="rios-estado" aria-live="polite">Buscando las últimas alturas…</p><button id="rios-act" type="button">Actualizar</button></div>
+  <div class="rios" id="rios-lista"></div>
+  <p class="small">Cada altura es la lectura de la regla de ese puerto: no se comparan entre sí ni con los metros del mapa, y no dicen hasta dónde llega el agua en Villa Escolar. Datos provisorios de la <a href="https://alerta.ina.gob.ar/pub/mapa">base pública del INA</a>. Ante una emergencia, seguí a Defensa Civil y los <a href="https://contenidosweb.prefecturanaval.gob.ar/alturas/">avisos oficiales de Prefectura</a>.</p>
+  <noscript><p>Para ver las alturas hace falta JavaScript. También están en <a href="https://contenidosweb.prefecturanaval.gob.ar/alturas/">Prefectura</a>.</p></noscript>
  </div>
 </section>
 
