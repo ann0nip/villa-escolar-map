@@ -117,9 +117,9 @@ async function drawRise() {
   over.setUrl(c.toDataURL()); over.setOpacity(1);
 }
 function riseText() {
-  if (S.rise <= 4) return 'El agua todavía no llega a las calles del pueblo.';
-  if (S.rise === 5) return S.culv === 'off' ? 'Llega a las calles más bajas del pueblo: alrededor de una cuarta parte.' : 'Llega a más de la mitad de las calles del pueblo.';
-  return S.culv === 'off' ? 'Llega a alrededor del 76 % de las calles del pueblo.' : 'Llega a casi todo el pueblo: alrededor del 92 % de las calles.';
+  if (S.rise <= 4) return 'Con esta suba, según el modelo, el río no llega a las calles del pueblo.';
+  if (S.rise === 5) return S.culv === 'off' ? 'Con esta suba, según el modelo, el río llegaría a las calles más bajas del pueblo: alrededor de una cuarta parte.' : 'Con esta suba, según el modelo, el río llegaría a más de la mitad de las calles del pueblo.';
+  return S.culv === 'off' ? 'Con esta suba, según el modelo, el río llegaría a alrededor del 76 % de las calles del pueblo.' : 'Con esta suba, según el modelo, el río llegaría a casi todo el pueblo: alrededor del 92 % de las calles.';
 }
 function drawArrows() {
   arrowsL.clearLayers();
